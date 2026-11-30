@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// Reglas de seguridad de "Hora de cepillarse".
+// Solo las cuentas de Google de la lista pueden leer y escribir.
+// Cada persona solo puede modificar sus propios datos; la familia puede leer los de todos
+// (útil si más adelante se añade una vista de familia).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ====== LISTA DE LA FAMILIA: correos en minúsculas ======
+    function familia() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          'juan.carlos.huizar@gmail.com',
+          'huizarcastroaelin@gmail.com',
+          'gerardo.huizar.castro@gmail.com',
+          'castrogina@gmail.com'
+        ];
+    }
+
+    function esYo(uid) {
+      return familia() && request.auth.uid == uid;
+    }
+
+    function mascotaValida(m) {
+      return m in ['gato', 'oso', 'rana', 'pinguino', 'zorro', 'pulpo'];
+    }
+
+    // Perfil: nombre, personaje y tiempo elegido
+    match /usuarios/{uid} {
+      allow read: if familia();
+      allow create, update: if esYo(uid)
+        && request.resource.data.keys().hasOnly(['nombre', 'mascota', 'dur', 'correo', 'actualizado'])
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() >= 1
+        && request.resource.data.nombre.size() <= 20
+        && mascotaValida(request.resource.data.mascota)
+        && request.resource.data.dur is int
+        && request.resource.data.dur >= 30 && request.resource.data.dur <= 600
+        && request.resource.data.correo == request.auth.token.email
+        && request.resource.data.actualizado == request.time;
+      allow delete: if false;
+
+      // Un documento por día y turno: AAAA-MM-DD_m (mañana) o AAAA-MM-DD_n (noche)
+      match /cepillados/{id} {
+        allow read: if familia();
+        allow create, update: if esYo(uid)
+          && request.resource.data.keys().hasOnly(['f', 't', 'p', 'd', 'ts'])
+          && request.resource.data.f is string
+          && request.resource.data.f.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && request.resource.data.t in ['m', 'n']
+          && id == request.resource.data.f + '_' + request.resource.data.t
+          && mascotaValida(request.resource.data.p)
+          && request.resource.data.d is int
+          && request.resource.data.d >= 30 && request.resource.data.d <= 600
+          && request.resource.data.ts == request.time;
+        allow delete: if false;
+      }
+    }
+
+    // Todo lo demás, cerrado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
