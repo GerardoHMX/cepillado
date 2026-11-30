@@ -24,7 +24,8 @@ const ID_HOJA = '19WRP-Sg1ki2PqMofXw9XlU1zDf8IHOId6OxFMGaa9AQ';
 // Enlace que se comparte y desde el que se instala. Cuando publiques la página de entrada
 // (GitHub Pages, etc.), pon aquí su dirección, p. ej. 'https://usuario.github.io/cepillado/'.
 // Mientras tanto, la URL /exec de la implementación.
-const URL_APP = 'https://script.google.com/macros/s/AKfycbzCONQnOa0bxwhNDFwdic6-pWeQkbeMwF_yajEguvHhzQvPth_2AdlcYTLT_-7_eX87hQ/exec';
+// const URL_APP = 'https://script.google.com/macros/s/AKfycbzCONQnOa0bxwhNDFwdic6-pWeQkbeMwF_yajEguvHhzQvPth_2AdlcYTLT_-7_eX87hQ/exec';
+const URL_APP = 'https://gerardohmx.github.io/cepillado/';
 
 function doGet() {
   const falta = urlPermisos_();
