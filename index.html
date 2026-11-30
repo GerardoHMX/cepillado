@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hora de cepillarse</title>
+<meta name="description" content="Guía de cepillado por zonas para toda la familia: mascotas, temporizador y estrellas.">
+<meta name="theme-color" content="#0f9fb3">
+
+<!-- Vista previa del enlace (WhatsApp, Telegram, correo…). Cambia TU-SITIO por la dirección real. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hora de cepillarse">
+<meta property="og:description" content="Guía de cepillado por zonas para toda la familia.">
+<meta property="og:image" content="https://TU-SITIO/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://TU-SITIO/">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Iconos para la pantalla de inicio -->
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Cepillado">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--aqua:#0f9fb3;--gum:#f2556d;--ink:#0e2b33;--muted:#4b666d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--aqua);color:#fff;font:17px/1.5 Nunito,system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}
+.box{width:min(480px,100%);text-align:center}
+.box>img{width:120px;height:120px;border-radius:28px;box-shadow:0 10px 30px rgb(0 40 50/.3)}
+h1{font:700 clamp(32px,8vw,44px)/1.05 Fredoka,Nunito,sans-serif;margin:18px 0 6px}
+p{margin:6px 0}
+.card{background:#fff;color:var(--ink);border-radius:22px;padding:18px 20px;margin-top:20px;text-align:left}
+.card h2{font:600 21px Fredoka,sans-serif;margin:0 0 6px}
+.card ol{margin:0;padding-left:22px}.card li{margin:5px 0}
+.card .muted{color:var(--muted);font-size:15px}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:18px;background:var(--gum);color:#fff;font:700 22px Fredoka,sans-serif;text-decoration:none;display:flex;align-items:center;justify-content:center;margin-top:16px;cursor:pointer}
+.btn.alt{background:#fff;color:var(--aqua)}
+[hidden]{display:none!important}
+.spin{width:34px;height:34px;border:4px solid rgb(255 255 255/.35);border-top-color:#fff;border-radius:50%;margin:18px auto;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="icon-512.png" alt="">
+  <h1>Hora de cepillarse</h1>
+
+  <div id="abrir">
+    <p>Abriendo la app…</p>
+    <div class="spin" aria-hidden="true"></div>
+    <a class="btn alt" id="lnk" href="#">Abrir la app</a>
+  </div>
+
+  <div id="instalar" hidden>
+    <p>Guárdala en tu pantalla de inicio con este icono.</p>
+    <button class="btn" id="btnInst" hidden>Instalar</button>
+    <div class="card" id="ios">
+      <h2>iPhone o iPad (Safari)</h2>
+      <ol>
+        <li>Pulsa <b>Compartir</b>: el cuadrado con la flecha hacia arriba.</li>
+        <li>Elige <b>Añadir a pantalla de inicio</b>.</li>
+        <li>Pulsa <b>Añadir</b>.</li>
+      </ol>
+    </div>
+    <div class="card" id="and">
+      <h2>Android (Chrome)</h2>
+      <ol>
+        <li>Pulsa el menú <b>⋮</b> arriba a la derecha.</li>
+        <li>Elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>.</li>
+        <li>Confirma.</li>
+      </ol>
+    </div>
+    <div class="card"><p class="muted">Al abrir el icono entrarás directamente en la app con tu cuenta de Google.</p></div>
+    <a class="btn alt" id="lnk2" href="#">Abrir la app ahora</a>
+  </div>
+</div>
+<script>
+(function(){
+  // Dirección de la aplicación web de Apps Script (termina en /exec)
+  var APP = 'https://script.google.com/macros/s/AKfycbzCONQnOa0bxwhNDFwdic6-pWeQkbeMwF_yajEguvHhzQvPth_2AdlcYTLT_-7_eX87hQ/exec';
+  var $ = function(id){ return document.getElementById(id); };
+  $('lnk').href = APP; $('lnk2').href = APP;
+
+  var q = new URLSearchParams(location.search);
+  if (!q.has('instalar')) { location.replace(APP); return; }
+
+  // Modo instalar: se limpia la dirección para que el icono abra directamente la app
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  $('abrir').hidden = true; $('instalar').hidden = false;
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var and = /Android/.test(ua);
+  $('ios').hidden = and; $('and').hidden = ios;
+
+  var ev = null;
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); ev = e; $('btnInst').hidden = false; });
+  $('btnInst').addEventListener('click', function(){ if (!ev) return; ev.prompt(); ev.userChoice.finally(function(){ ev = null; $('btnInst').hidden = true; }); });
+})();
+</script>
+</body>
+</html>
