@@ -7,8 +7,8 @@ App web familiar de guía de cepillado: pasos por zonas con temporizador, person
 ## 1. Qué hay en la carpeta
 
 ```
-├── index.html             página de entrada de GitHub Pages: abre public/
-├── firebase.json          configuración de Firebase Hosting (opcional)
+├── index.html             página de entrada antigua: solo redirige a public/
+├── firebase.json          configuración de Firebase Hosting
 └── public/                la app
     ├── index.html         la app completa (pantallas, dibujos, temporizador, guardado)
     ├── manifest.webmanifest   datos para instalarla como app
@@ -32,10 +32,15 @@ Cosas a tener en cuenta:
 
 ## 3. Publicar
 
-Es una página estática; sirve cualquier alojamiento.
+La app está en Firebase Hosting: **https://cepillado-familia.web.app** (proyecto `cepillado-familia`).
+Hacer `git push` no la actualiza: después de cambiar algo en `public/` hay que publicar con la cuenta familiar:
 
-- **GitHub Pages:** publicar la rama `main` desde la raíz. La dirección `https://gerardohmx.github.io/cepillado/` redirige a `public/`.
-- **Firebase Hosting:** `firebase deploy --only hosting` (sirve la carpeta `public/`).
+```bash
+firebase login                                          # solo la primera vez
+firebase deploy --only hosting --project cepillado-familia
+```
+
+Quien usa la app no necesita ninguna cuenta.
 
 Para probar en local: `python3 -m http.server -d public` y abrir http://localhost:8000.
 
