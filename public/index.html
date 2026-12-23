@@ -100,6 +100,9 @@ main{max-width:1100px;margin:0 auto;padding:16px max(3.5vw,12px) calc(32px + env
 .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(17px,2.8vw,24px)}
 .av svg{width:clamp(46px,8vw,64px);height:auto;display:block}
 .ctl{display:flex;gap:8px}
+/* Widget de Lienzo Web: la promoción baja para no tapar la cabecera; el botón sale si el widget cargó */
+:root{--lienzo-arriba:80px}
+#opinar{display:block;margin:16px auto 0}html:not([data-lienzo-opinar]) #opinar{display:none}
 .ghost{min-height:52px;padding:0 clamp(14px,2.4vw,24px);border-radius:16px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-size:clamp(17px,2.6vw,22px);font-weight:600;cursor:pointer}
 .stage{flex:1;display:flex;flex-direction:column;gap:10px}
 .figure{position:relative;flex:1 1 auto;min-height:36vh;background:var(--panel);border-radius:28px;overflow:hidden}
@@ -236,6 +239,7 @@ main{max-width:1100px;margin:0 auto;padding:16px max(3.5vw,12px) calc(32px + env
     <p class="legend"><span><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.5" fill="var(--aqua)"/><g stroke="var(--aqua)" stroke-width="2" stroke-linecap="round"><path d="M10 1v2.5M10 16.5V19M1 10h2.5M16.5 10H19M3.6 3.6l1.8 1.8M14.6 14.6l1.8 1.8M3.6 16.4l1.8-1.8M14.6 5.4l1.8-1.8"/></g></svg>Mañana</span><span><svg viewBox="0 0 20 20"><path d="M13 2a8 8 0 1 0 5 13A7 7 0 0 1 13 2z" fill="var(--aqua)"/></svg>Noche</span><span>La estrella se gana al completar el tiempo de cepillado.</span></p>
     <p class="muted" id="sync"></p>
   </div>
+  <button id="opinar" class="ghost" type="button">Opinar sobre la app</button>
 </main>
 
 <section id="brush" class="screen" hidden>
@@ -587,8 +591,11 @@ $('shCopy').addEventListener('click',async()=>{
 try{buildMouth()}catch(e){__diag('buildMouth: '+e.message)}
 try{renderHome()}catch(e){__diag('renderHome: '+e.message)}
 boot();
+$('opinar').addEventListener('click',()=>document.dispatchEvent(new Event('lienzo-opinar')));
 setInterval(()=>{if(myPend().length&&!T)flush()},60000);
 }
 </script>
+<!-- Promoción de Lienzo Web y opiniones: solo en el inicio, nunca durante el cepillado ni con un panel abierto -->
+<script src="https://gerardohmx.github.io/lienzo-web/widget/v1.js" data-position="top-left" data-when='body[data-screen="home"]:has(#sheet[hidden])' data-feedback="manual" defer></script>
 </body>
 </html>

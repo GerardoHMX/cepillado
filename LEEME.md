@@ -23,6 +23,8 @@ En el `localStorage` del navegador, en dos claves:
 - `cepillado-local`: nombre, personaje, tiempo elegido y el registro de cepillados por día y turno (`"AAAA-MM-DD": { "m": 1, "n": 1 }`; `m` = mañana, antes de las 15:00; `n` = noche).
 - `cepillado-v3`: ajustes de la pantalla (voz, pitido…).
 
+La pantalla de inicio carga además el widget de Lienzo Web (promoción y «Opinar»). Solo envía totales diarios y la nota de quien opina; nunca el nombre, el personaje ni los cepillados.
+
 Cosas a tener en cuenta:
 
 - **Cada dispositivo tiene su propio perfil y sus estrellas.** Lo ideal es que cada persona use su móvil o tablet.
