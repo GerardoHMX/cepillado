@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hora de cepillarse · Dos minutos, zona por zona</title>
+<meta name="description" content="App gratuita que guía el cepillado de dientes zona por zona, con dibujo, voz y tiempo. Medallas para niños y una postal al mes para jóvenes y adultos. Sin cuenta.">
+<link rel="canonical" href="https://cepillado-familia.web.app/conoce/">
+<meta name="theme-color" content="#0a7584">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Hora de cepillarse · Dos minutos, zona por zona">
+<meta property="og:description" content="Guía gratuita de cepillado con dibujo, voz y tiempo. Para niños, jóvenes y adultos.">
+<meta property="og:url" content="https://cepillado-familia.web.app/conoce/">
+<meta property="og:image" content="https://cepillado-familia.web.app/conoce/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/icon-32.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<link rel="stylesheet" href="/conoce/estilos.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+  <a class="marca" href="#inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6c-6 0-9 5-9 11 0 7 3 10 4 17 1 6 3 9 5 9 3 0 3-6 4-10 1-3 3-4 6-4s5 1 6 4c1 4 1 10 4 10 2 0 4-3 5-9 1-7 4-10 4-17 0-6-3-11-9-11-4 0-6 2-10 2S18 6 14 6z" fill="#fff"/></svg><span>Hora de cepillarse</span></a>
+  <nav aria-label="Secciones"><a href="#estilos">Estilos</a><a href="#postales">Postales</a><a href="#recomendaciones">Recomendaciones</a><a href="#instalar">Instalar</a></nav>
+  <a class="btn chico" href="/">Abrir la app</a>
+  <div class="zonas" aria-hidden="true"></div>
+</header>
+
+<main id="contenido">
+<section class="hero" id="inicio">
+  <div class="caja">
+    <div class="dice">
+      <h1>Cepíllate zona por zona, sin dejarte ninguna.</h1>
+      <p class="lead">Una guía gratuita que te enseña dónde va el cepillo, te lo dice en voz alta y lleva el tiempo por ti.</p>
+      <div class="fila"><a class="btn grande" href="/">Abrir la app</a><button class="btn claro" type="button" data-compartir>Compartir</button></div>
+      <p class="nota">En el móvil o la computadora. Sin cuenta y sin descargas.</p>
+    </div>
+    <div class="lavabo">
+      <svg id="boca" viewBox="0 0 320 350" role="img" aria-label="Boca con dientes amarillos que se limpian al pasar el cepillo"></svg>
+      <div class="marcador"><p id="cuenta" role="status">Pasa el cepillo por los dientes amarillos</p><button class="btn claro chico" type="button" id="solo">Cepillar por mí</button></div>
+    </div>
+  </div>
+  <svg class="espuma" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V34q50-34 110-8 60-34 130 0 70-30 140 2 60-36 130-4 70-28 130 4 66-36 140-2 70-30 130 2 60-32 130-2 60-24 160 6v28z" fill="#fff"/></svg>
+</section>
+
+<section class="banda" id="estilos">
+  <div class="caja">
+    <h2>Una app, dos maneras de motivarte</h2>
+    <p class="sub">Cada persona tiene su perfil, con su personaje, su tiempo y su racha. Caben hasta ocho en el mismo dispositivo.</p>
+    <div class="dos">
+      <article class="est ninos">
+        <div><h3>Para niños</h3><p>Los dientes empiezan amarillos y quedan brillantes al cepillarlos. Hay nueve medallas por ganar, desde el primer cepillado hasta un año seguido.</p></div>
+        <div class="tel"><img src="/conoce/img/n-inicio.webp" width="585" height="1200" loading="lazy" alt="Inicio del estilo de niños, con la racha de días y las medallas"><img src="/conoce/img/n-boca.webp" width="585" height="1200" loading="lazy" alt="Cepillado del estilo de niños: arriba los dientes ya están limpios"></div>
+      </article>
+      <article class="est adultos">
+        <div><h3>Para jóvenes y adultos</h3><p>Cada mes esconde un paisaje y cada día es una pieza. Con un cepillado se asoma; con el de la mañana y el de la noche se descubre del todo.</p></div>
+        <div class="tel"><img src="/conoce/img/a-inicio.webp" width="585" height="1200" loading="lazy" alt="Inicio del estilo de jóvenes y adultos, con la postal de julio a medio descubrir"><img src="/conoce/img/a-boca.webp" width="585" height="1200" loading="lazy" alt="Cepillado del estilo de jóvenes y adultos, con la zona que toca marcada"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="banda noche" id="postales">
+  <div class="caja post">
+    <div>
+      <h2>Doce postales. Una por mes.</h2>
+      <p class="sub">Toca los días para destaparlos y elige otro mes debajo. En la app se destapan cepillándote.</p>
+      <p class="mes" id="mes" role="status"></p>
+    </div>
+    <div class="marco"><div id="postal"></div><div id="dias"></div></div>
+  </div>
+  <div class="tira" id="tira" role="group" aria-label="Elegir la postal de un mes"></div>
+</section>
+
+<section class="banda sol" id="mascotas">
+  <div class="caja">
+    <h2>Alguien te espera en el lavabo</h2>
+    <p class="sub">Elige a tu compañero de cepillado. Va contigo en cada zona y sabe muy bien cómo se luce una sonrisa.</p>
+    <ul class="pets"><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 42 L26 10 L47 30Z M80 42 L74 10 L53 30Z" fill="#f4a340"/><path d="M26 34 L29 18 L39 29Z M74 34 L71 18 L61 29Z" fill="#ffc9d1"/><circle cx="50" cy="56" r="32" fill="#f4a340"/><ellipse cx="50" cy="66" rx="17" ry="11" fill="#fde3c2"/><circle cx="39" cy="52" r="5.2" fill="#1d2630"/><circle cx="61" cy="52" r="5.2" fill="#1d2630"/><circle cx="40.6" cy="50.4" r="1.7" fill="#fff"/><circle cx="62.6" cy="50.4" r="1.7" fill="#fff"/><path d="M39 63 Q50 76 61 63 Z" fill="#7a2233"/><rect x="45" y="63" width="10" height="4.5" rx="1.2" fill="#fff"/><g stroke="#7a4a1e" stroke-width="1.5" stroke-linecap="round"><path d="M22 60h12M22 66l12-2M78 60H66M78 66l-12-2"/></g></svg><div><h3>Gato</h3><p>Se acicala todo el día. Los dientes los deja para hacerlo contigo.</p></div></li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 28Q8 26 8 54q0 18 12 18 12-2 14-24z M70 28q22-2 22 26 0 18-12 18-12-2-14-24z" fill="#7d4f26"/><circle cx="50" cy="54" r="31" fill="#d39a5b"/><circle cx="62" cy="50" r="13" fill="#f3dcc0"/><ellipse cx="50" cy="68" rx="20" ry="15" fill="#fbeedd"/><circle cx="39" cy="52" r="5.2" fill="#1d2630"/><circle cx="61" cy="52" r="5.2" fill="#1d2630"/><circle cx="40.6" cy="50.4" r="1.7" fill="#fff"/><circle cx="62.6" cy="50.4" r="1.7" fill="#fff"/><ellipse cx="50" cy="60" rx="6" ry="4" fill="#2a1a12"/><path d="M36 67 Q50 88 64 67Z" fill="#7a2233"/><path d="M40 67h20l-2 5H42z" fill="#fff"/><path d="M46.700 67v5M53.300 67v5" stroke="#d9c9c0" stroke-width=".8"/><path d="M45 77q5-4 10 0-5 5-10 0z" fill="#f58a9b"/></svg><div><h3>Perro</h3><p>Celebra cada cepillado como si acabaras de volver a casa.</p></div></li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 30L27 6L44 20Z M70 30L73 6L56 20Z" fill="#a8683f"/><path d="M32 24L30 12L39 20Z M68 24L70 12L61 20Z" fill="#e0b48c"/><path d="M29 34q0-18 21-18t21 18l-3 34H32z" fill="#a8683f"/><path d="M46 20h8l2 34q-6 8-12 0z" fill="#fff6ec"/><path d="M50 6q-13 2-11 16 2 10 9 16 0-8 5-12 8-6 5-14-3-6-8-6z" fill="#4a2a18"/><circle cx="36" cy="44" r="5.200" fill="#1d2630"/><circle cx="64" cy="44" r="5.200" fill="#1d2630"/><circle cx="37.600" cy="42.400" r="1.700" fill="#fff"/><circle cx="65.600" cy="42.400" r="1.700" fill="#fff"/><ellipse cx="50" cy="75" rx="25" ry="19" fill="#e6bd97"/><ellipse cx="40" cy="65" rx="3" ry="2.200" fill="#5a3320"/><ellipse cx="60" cy="65" rx="3" ry="2.200" fill="#5a3320"/><path d="M33 73Q50 98 67 73Z" fill="#7a2233"/><path d="M38 73h24l-3 8H41z" fill="#fff"/><path d="M44 73v8M50 73v8M56 73v8" stroke="#cbbcb0" stroke-width=".9"/></svg><div><h3>Caballo</h3><p>La sonrisa más grande de la cuadra, y lo sabe.</p></div></li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="36" cy="24" rx="9.500" ry="22" fill="#b7c1ce" transform="rotate(-8 36 24)"/><ellipse cx="64" cy="24" rx="9.500" ry="22" fill="#b7c1ce" transform="rotate(8 64 24)"/><ellipse cx="36" cy="25" rx="4.500" ry="15" fill="#ffc9d1" transform="rotate(-8 36 25)"/><ellipse cx="64" cy="25" rx="4.500" ry="15" fill="#ffc9d1" transform="rotate(8 64 25)"/><circle cx="50" cy="62" r="30" fill="#b7c1ce"/><ellipse cx="42" cy="72" rx="11" ry="9" fill="#f4f7fa"/><ellipse cx="58" cy="72" rx="11" ry="9" fill="#f4f7fa"/><g transform="translate(0 5)"><circle cx="39" cy="52" r="5.2" fill="#1d2630"/><circle cx="61" cy="52" r="5.2" fill="#1d2630"/><circle cx="40.6" cy="50.4" r="1.7" fill="#fff"/><circle cx="62.6" cy="50.4" r="1.7" fill="#fff"/></g><path d="M45.500 64h9l-4.500 5z" fill="#f2768a"/><path d="M40 73Q50 86 60 73Z" fill="#7a2233"/><path d="M44.500 73h11v9h-11z" fill="#fff" stroke="#cdd5de" stroke-width=".8"/><path d="M50 73v9" stroke="#b5bfca" stroke-width="1"/><circle cx="27" cy="68" r="4" fill="#ff9bab" opacity=".6"/><circle cx="73" cy="68" r="4" fill="#ff9bab" opacity=".6"/></svg><div><h3>Conejo</h3><p>Dos dientes al frente y muchas ganas de lucirlos.</p></div></li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 46 L22 8 L46 32Z M82 46 L78 8 L54 32Z" fill="#e8682c"/><path d="M24 34 L26 18 L37 30Z M76 34 L74 18 L63 30Z" fill="#3b2316"/><circle cx="50" cy="56" r="32" fill="#e8682c"/><path d="M18 60 Q34 58 50 86 Q66 58 82 60 Q70 84 50 88 Q30 84 18 60Z" fill="#fff6ec"/><circle cx="39" cy="52" r="5.2" fill="#1d2630"/><circle cx="61" cy="52" r="5.2" fill="#1d2630"/><circle cx="40.6" cy="50.4" r="1.7" fill="#fff"/><circle cx="62.6" cy="50.4" r="1.7" fill="#fff"/><ellipse cx="50" cy="64" rx="4.5" ry="3.2" fill="#2a1a12"/><path d="M40 70 Q50 84 60 70 Z" fill="#7a2233"/><path d="M43 70h14l-1 4H44z" fill="#fff"/></svg><div><h3>Zorro</h3><p>Es muy astuto: nunca se salta el cepillado de la noche.</p></div></li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="25" cy="30" r="12" fill="#a8744f"/><circle cx="75" cy="30" r="12" fill="#a8744f"/><circle cx="25" cy="30" r="6" fill="#e3b58f"/><circle cx="75" cy="30" r="6" fill="#e3b58f"/><circle cx="50" cy="56" r="32" fill="#a8744f"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#e3b58f"/><ellipse cx="50" cy="60" rx="4.5" ry="3" fill="#3a2418"/><circle cx="39" cy="52" r="5.2" fill="#1d2630"/><circle cx="61" cy="52" r="5.2" fill="#1d2630"/><circle cx="40.6" cy="50.4" r="1.7" fill="#fff"/><circle cx="62.6" cy="50.4" r="1.7" fill="#fff"/><path d="M39 63 Q50 76 61 63 Z" fill="#7a2233"/><rect x="45" y="63" width="10" height="4.5" rx="1.2" fill="#fff"/></svg><div><h3>Oso</h3><p>Siempre se cepilla antes de dormir. Sobre todo si llega el invierno.</p></div></li></ul>
+    <div class="fila"><a class="btn grande" href="/">Elegir mi compañero</a></div>
+  </div>
+</section>
+
+<section class="banda" id="recomendaciones">
+  <div class="caja">
+    <h2>Recomendaciones para usarla bien</h2>
+    <p class="sub">Salen de lo que publican organizaciones de dentistas, pediatras y salud pública. Cada una enlaza su fuente.</p>
+    <div class="tres">
+      <section><h3>Antes</h3><ul>
+        <li><b>Con niños, un adulto al lado.</b> Antes de los 7 años hay que supervisarlos; después conviene seguir revisando. <a href="https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/" target="_blank" rel="noopener">NHS</a></li>
+        <li><b>Primero, entre los dientes.</b> Hilo o cepillo interdental a diario, mejor antes de cepillarte. <a href="https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/" target="_blank" rel="noopener">NHS</a></li>
+        <li><b>Poca pasta, con flúor.</b> Un grano de arroz hasta los 3 años; después, un guisante. <a href="https://www.healthychildren.org/Spanish/healthy-living/oral-health/paginas/FAQ-Fluoride-and-Children.aspx" target="_blank" rel="noopener">AAP</a></li>
+        <li><b>Deja el teléfono apoyado.</b> Escucha la voz y mira tu boca en el espejo, no la pantalla. <i>Consejo nuestro</i></li>
+      </ul></section>
+      <section><h3>Durante</h3><ul>
+        <li><b>Cepillo suave, sin apretar.</b> Así reduces el riesgo de lastimar las encías. <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes" target="_blank" rel="noopener">ADA</a></li>
+        <li><b>Inclínalo unos 45° hacia la encía.</b> Por fuera, por dentro y donde masticas; al final, la lengua. <a href="https://www.mouthhealthy.org/all-topics-a-z/brushing-your-teeth/" target="_blank" rel="noopener">ADA</a></li>
+        <li><b>Dos minutos completos.</b> No importa si acabas antes: repasa donde te falte. <a href="https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/" target="_blank" rel="noopener">NHS</a></li>
+      </ul></section>
+      <section><h3>Después</h3><ul>
+        <li><b>Escupe, pero no te enjuagues.</b> El agua se lleva el flúor que protege tus dientes. <a href="https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/" target="_blank" rel="noopener">NHS</a></li>
+        <li><b>Dos veces al día.</b> Una siempre antes de dormir. <a href="https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/" target="_blank" rel="noopener">NHS</a></li>
+        <li><b>Cambia el cepillo cada 3 o 4 meses,</b> o antes si las cerdas se abren. <a href="https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes" target="_blank" rel="noopener">ADA</a></li>
+      </ul></section>
+    </div>
+    <div class="aviso"><h3>Una app ayuda a crear el hábito. No sustituye a tu dentista.</h3><p>Todavía hay que evaluar cuánto mejoran la salud dental estas apps en los niños, según un <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9210202/" target="_blank" rel="noopener">estudio de 54 aplicaciones</a>. Ningún dentista ha revisado esta. Si te sangran las encías, te duele algo o llevas brackets o implantes, sigue lo que te indique tu dentista.</p></div>
+  </div>
+</section>
+
+<section class="banda menta" id="instalar">
+  <div class="caja inst">
+    <div>
+      <h2>Llévala al baño en un minuto</h2>
+      <p class="sub">Se abre en el navegador y puedes dejarla en tu pantalla de inicio como cualquier app.</p>
+      <div class="pasos">
+        <section><h3>iPhone o iPad</h3><ol><li>Ábrela en Safari.</li><li>Pulsa Compartir, el cuadrado con la flecha.</li><li>Elige «Añadir a pantalla de inicio».</li></ol></section>
+        <section><h3>Android</h3><ol><li>Ábrela en Chrome.</li><li>Pulsa el menú de tres puntos.</li><li>Elige «Instalar aplicación».</li></ol></section>
+      </div>
+    </div>
+    <div class="preg">
+      <details open><summary>¿Cuánto cuesta?</summary><p>Nada. Si te gusta, puedes invitarnos a un café.</p></details>
+      <details><summary>¿Qué datos guarda?</summary><p>Los nombres y los cepillados se quedan en tu dispositivo, sin cuenta. Puedes borrarlo todo desde la app, en «Ajustar». Solo recibimos totales anónimos de nuestras tarjetas y la nota que envíes con «Opinar». <a href="/conoce/legal/#privacidad">Ver la política de privacidad</a>.</p></details>
+      <details><summary>¿Funciona sin internet?</summary><p>Sí, después de abrirla una vez con conexión.</p></details>
+      <details><summary>¿Sirve con cepillo eléctrico?</summary><p>Sí para seguir las zonas y el tiempo. En lugar de mover el cepillo, apóyalo con suavidad y sigue las instrucciones de su fabricante.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="caja"><h2>Hoy toca. ¿Empezamos?</h2><div class="fila"><a class="btn grande" href="/">Abrir la app</a><button class="btn claro" type="button" data-compartir>Compartir con la familia</button></div></div>
+</section>
+</main>
+
+<footer><div class="caja"><p>Hora de cepillarse es un proyecto de <a href="https://tuwebapp.es/" target="_blank" rel="noopener">tuwebapp.es</a>, webs a precio de estudiante.</p><nav aria-label="Información legal"><a href="/conoce/legal/#aviso">Aviso legal</a><a href="/conoce/legal/#privacidad">Privacidad</a><a href="/conoce/legal/#cookies">Cookies</a></nav><p class="mini">Guía general; no es un consejo médico.</p></div></footer>
+
+<script src="/postales.js"></script>
+<script src="/conoce/pagina.js"></script>
+<!-- Promoción de Lienzo Web, «Invítame a un café» y botón «Opinar» -->
+<script src="https://tuwebapp.es/widget/v1.js" data-theme="white" data-feedback="on" defer></script>
+</body>
+</html>

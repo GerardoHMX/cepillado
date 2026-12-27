@@ -18,8 +18,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cepillado">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="fuentes/fuentes.css" rel="stylesheet">
 <style>
 /* VOICE: alegre y claro, para toda la familia, sin infantilizar
    IDEA: azulejo de baño + tubo de pasta: aguamarina, blanco esmalte y rosa encía
@@ -27,6 +26,7 @@
    COLOUR and TYPE: aguamarina dominante, blanco, rosa encía como acento; Fredoka + Nunito
    LAYOUT: pensado en vertical: dibujo arriba ocupando el alto disponible, textos grandes debajo */
 :root{color-scheme:light dark;
+--ft:Fredoka,Nunito,system-ui,sans-serif;--fb:Nunito,system-ui,sans-serif;--top:light-dark(#0f9fb3,#0c7383);--gumdk:light-dark(#c63a52,#b84a5c);
 --bg:light-dark(#eef8f9,#0c2126);--panel:light-dark(#ffffff,#14343b);--ink:light-dark(#0e2b33,#e6f5f7);
 --muted:light-dark(#4b666d,#a3c2c8);--aqua:light-dark(#0f9fb3,#3cc9da);--aquadk:light-dark(#0a7584,#5fd6e4);
 --gum:light-dark(#f2556d,#ff7f93);--gumsoft:light-dark(#ffe1e6,#4a2430);--gumbed:light-dark(#ffe9ed,#2c3f47);
@@ -34,19 +34,19 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+body{background:var(--bg);color:var(--ink);font:18px/1.5 var(--fb);overflow-x:clip;
 background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
-h1,h2,h3,.ztitle,.secs,.cd,button,.sbtn{font-family:Fredoka,Nunito,system-ui,sans-serif}
+h1,h2,h3,.ztitle,.secs,.cd,button,.sbtn{font-family:var(--ft)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gum);outline-offset:3px}
 [hidden]{display:none!important}
 
 /* cabecera */
-.top{background:var(--aqua);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(4vw,14px) 14px;display:flex;align-items:center;gap:12px}
+.top{background:var(--top);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(4vw,14px) 14px;display:flex;align-items:center;gap:12px}
 .top h1{margin:0;font-size:clamp(26px,5.6vw,40px);line-height:1.05;font-weight:700}
 .top p{margin:2px 0 0;opacity:.92;font-size:clamp(14px,2.4vw,18px)}
 .top>svg{width:clamp(40px,7vw,56px);height:auto;flex:none}
 .acts{margin-left:auto;display:flex;gap:8px;flex:none}
-.ib{min-width:52px;min-height:52px;border-radius:16px;border:0;background:rgb(255 255 255/.2);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 8px;font:700 12px Nunito,sans-serif}
+.ib{min-width:52px;min-height:52px;border-radius:16px;border:0;background:rgb(255 255 255/.2);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 8px;font:700 12px var(--fb)}
 .ib svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:460px){.ib span{display:none}.top p{display:none}}
 body[data-screen=brush] .top{display:none}
@@ -58,7 +58,7 @@ main{max-width:1100px;margin:0 auto;padding:16px max(3.5vw,12px) calc(32px + env
 .muted{color:var(--muted);font-size:clamp(15px,2.3vw,19px);margin:4px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px}
 .grid .card{margin:0}
-.linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font:700 17px Nunito,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+.linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font:700 17px var(--fb);text-decoration:underline;cursor:pointer;min-height:44px}
 .profile{display:flex;align-items:center;gap:clamp(14px,3vw,28px)}
 .avatar{position:relative;flex:none;border:0;padding:0;background:var(--gumbed);border-radius:50%;width:clamp(104px,26vw,170px);aspect-ratio:1;cursor:pointer;display:grid;place-items:center}
 .avatar svg{width:86%;height:auto}
@@ -67,22 +67,22 @@ main{max-width:1100px;margin:0 auto;padding:16px max(3.5vw,12px) calc(32px + env
 .ptxt h2{font-size:clamp(30px,6.4vw,52px)!important;overflow-wrap:anywhere}
 .ptxt .ghost{margin-top:10px;min-height:46px}
 .lbl{display:block;font-weight:800;font-size:clamp(17px,2.6vw,21px);margin:14px 0 6px}
-.field{width:100%;min-height:54px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 20px Nunito,sans-serif;padding:0 16px}
+.field{width:100%;min-height:54px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 20px var(--fb);padding:0 16px}
 .field:focus{border-color:var(--aqua);outline:none}
 .pets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,14px);margin-top:14px}
-.pet{border:3px solid transparent;background:var(--bg);border-radius:20px;padding:10px 4px 8px;cursor:pointer;color:var(--ink);font:700 clamp(15px,2.6vw,22px) Nunito,sans-serif;display:grid;justify-items:center;gap:2px}
+.pet{border:3px solid transparent;background:var(--bg);border-radius:20px;padding:10px 4px 8px;cursor:pointer;color:var(--ink);font:700 clamp(15px,2.6vw,22px) var(--fb);display:grid;justify-items:center;gap:2px}
 .pet svg{width:clamp(62px,14vw,124px);height:auto;aspect-ratio:1}
 .pet[aria-pressed=true]{border-color:var(--gum);background:var(--gumbed)}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .chip{min-height:clamp(54px,8vw,72px);border-radius:18px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:clamp(19px,3.2vw,28px);font-weight:600;cursor:pointer;line-height:1.05;padding:4px}
 .chip[aria-pressed=true]{background:var(--aqua);border-color:var(--aqua);color:#fff}
-.chip small{display:block;font:800 clamp(10px,1.6vw,13px) Nunito,sans-serif;margin-top:2px;opacity:.9}
+.chip small{display:block;font:800 clamp(10px,1.6vw,13px) var(--fb);margin-top:2px;opacity:.9}
 .sw{display:flex;align-items:center;gap:14px;min-height:52px;cursor:pointer;font-weight:700;font-size:clamp(17px,2.7vw,22px)}
 .sw input{appearance:none;width:58px;height:34px;border-radius:99px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s;margin:0}
 .sw input::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:left .2s}
 .sw input:checked{background:var(--aqua)}.sw input:checked::after{left:27px}
-.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(66px,10vw,96px);border:0;border-radius:24px;background:var(--gum);color:#fff;font-size:clamp(27px,5vw,42px);font-weight:700;cursor:pointer;margin:14px 0;box-shadow:0 6px 0 light-dark(#c63a52,#b84a5c);text-decoration:none}
-.big:active{transform:translateY(4px);box-shadow:0 2px 0 light-dark(#c63a52,#b84a5c)}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(66px,10vw,96px);border:0;border-radius:24px;background:var(--gum);color:#fff;font-size:clamp(27px,5vw,42px);font-weight:700;cursor:pointer;margin:14px 0;box-shadow:0 6px 0 var(--gumdk);text-decoration:none}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gumdk)}
 .big:disabled{opacity:.5;cursor:default}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center}
 .day b{display:block;font-size:clamp(15px,2.4vw,20px);color:var(--muted);margin-bottom:6px}
@@ -120,7 +120,7 @@ main{max-width:1100px;margin:0 auto;padding:16px max(3.5vw,12px) calc(32px + env
 .full{grid-column:1/-1}
 .callout{display:flex;gap:clamp(10px,2vw,20px);align-items:center;background:var(--gumsoft);border:3px solid var(--gum);border-radius:22px;padding:clamp(12px,2vw,20px)}
 .callout>span{flex:none;display:block;width:clamp(76px,17vw,150px)}.callout>span svg{display:block;width:100%;height:auto}.callout>div{flex:1}
-.callout b{display:block;color:var(--gum);font:700 clamp(20px,3.8vw,34px)/1.1 Fredoka,sans-serif;margin-bottom:4px}
+.callout b{display:block;color:var(--gum);font:700 clamp(20px,3.8vw,34px)/1.1 var(--ft);margin-bottom:4px}
 .callout p{margin:0;font-weight:700;font-size:clamp(17px,3.2vw,28px);line-height:1.3}
 .segs{display:flex;gap:4px;height:clamp(14px,2vw,20px)}
 .seg{background:var(--line);border-radius:6px;overflow:hidden}
@@ -144,13 +144,13 @@ main{max-width:1100px;margin:0 auto;padding:16px max(3.5vw,12px) calc(32px + env
 .panel{position:relative;background:var(--panel);width:min(600px,100%);max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
 @media(min-width:600px){.sheet{align-items:center}.panel{border-radius:26px}}
 .panel h2{margin:0 0 4px;font-size:clamp(24px,4vw,32px);font-weight:600;padding-right:48px}
-.panel h3{margin:14px 0 4px;font:600 clamp(19px,3vw,24px) Fredoka,sans-serif;color:var(--aquadk)}
+.panel h3{margin:14px 0 4px;font:600 clamp(19px,3vw,24px) var(--ft);color:var(--aquadk)}
 .panel ol{margin:0;padding-left:24px;font-size:clamp(17px,2.6vw,21px)}.panel li{margin:6px 0}
 .x{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:28px;cursor:pointer}
 .sbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0 10px}
 .sbtn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;font-weight:600;text-decoration:none;cursor:pointer;padding:0 12px}
 .sbtn.primary{background:var(--aqua);border-color:var(--aqua);color:#fff}
-.url{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--muted);font:16px Nunito,sans-serif;padding:0 12px}
+.url{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--muted);font:16px var(--fb);padding:0 12px}
 
 /* boca */
 .tooth{fill:var(--tooth);stroke:var(--toothln);stroke-width:1.4;transition:fill .25s}
@@ -163,9 +163,62 @@ main{max-width:1100px;margin:0 auto;padding:16px max(3.5vw,12px) calc(32px + env
 .done .hero,.illu .bob{animation:bob 1.8s ease-in-out infinite}
 .illu .bob{transform-box:fill-box}
 @media (prefers-reduced-motion:reduce){#band,.done .hero,.illu .bob{animation:none}}
+
+/* ===== estilo para jóvenes y adultos: cartel de viaje (el de niños es el de base) ===== */
+body[data-estilo=a]{--ft:"Josefin Sans",system-ui,sans-serif;--fb:"Nunito Sans",Nunito,system-ui,sans-serif;--top:#0d3f4a;--gumdk:light-dark(#a92f27,#96302a);
+--bg:light-dark(#ffffff,#08262e);--panel:light-dark(#eef4f5,#103741);--ink:light-dark(#0d3f4a,#eaf5f6);--muted:light-dark(#456068,#a9c5ca);
+--aqua:light-dark(#14707c,#1c8391);--aquadk:light-dark(#14707c,#7fd0da);--gum:light-dark(#e2483d,#ee5f53);--gumsoft:light-dark(#ffe3d2,#4d2b24);--gumbed:light-dark(#ffdcd2,#3a3f45);
+--line:light-dark(#c4d6d9,#2b525c);background-image:none}
+body[data-estilo=a] :is(.card,.info,.figure){border-radius:18px;box-shadow:none}
+body[data-estilo=a] :is(.big,.ghost,.chip,.sbtn,.field,.pet){border-radius:14px}
+body[data-estilo=a] :is(.big,.sbtn,.ghost,.chip){padding-top:6px} /* la letra Josefin queda alta */
+body[data-estilo=a] .big{box-shadow:none}body[data-estilo=a] .big:active{background:var(--gumdk)}
+body[data-estilo=a] .dot{border-radius:10px}
+.panel .x{font-family:system-ui,sans-serif;font-weight:400;padding:0}
+
+/* perfiles, premio y logros */
+#home,#logros{max-width:720px}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fam{display:flex;flex-wrap:wrap;gap:12px 6px;margin-top:14px}
+.per{border:0;background:none;padding:0;width:calc(25% - 5px);max-width:120px;display:flex;flex-direction:column;align-items:center;gap:6px;font:800 16px/1.2 var(--fb);color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+.per span{width:68px;height:68px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+body[data-estilo=a] .per span{border-radius:16px}
+.per svg{width:54px;height:54px}
+.per[aria-pressed=true] span{background:var(--gumbed);box-shadow:0 0 0 3px var(--gum)}
+.per.mas span{border:2px dashed var(--aquadk);background:none}.per.mas svg{width:26px;height:26px;stroke:var(--aquadk);stroke-width:2.6;stroke-linecap:round}
+.racha{display:flex;align-items:center;gap:16px}
+.racha>b{font:700 clamp(62px,15vw,88px)/.95 var(--ft);color:var(--gum);font-variant-numeric:tabular-nums}
+.racha p{margin:0}.racha p:first-child{font-weight:800;font-size:clamp(20px,3.4vw,25px)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.postal{display:block;width:100%;height:auto;border-radius:10px;margin-top:12px}
+.tapa{transition:opacity 1.4s ease .5s}
+.medallas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;margin-top:16px}
+.med{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font:800 15px/1.2 var(--fb)}
+.med svg{width:clamp(76px,20vw,112px);height:auto}.med small{font:700 14px/1.2 var(--fb);color:var(--muted)}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px 18px;margin-top:14px}
+.album h3{margin:10px 0 0;font:700 21px/1.15 var(--ft)}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op button{min-height:74px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 19px/1.15 var(--ft);cursor:pointer;padding:8px}
+.op small{display:block;font:600 14px/1.25 var(--fb);color:var(--muted);margin-top:4px}
+.op button[aria-pressed=true]{border-color:var(--gum);background:var(--gumbed)}
+.sbtn.rojo{border-color:#c5283d;color:#c5283d;background:none}#bSi{background:#c5283d;color:#fff}#btnBorrar{width:100%;margin-top:24px}
+.pie .sbtn{background:var(--panel);padding-inline:6px;font-size:clamp(16px,4.6vw,18px);text-align:center;line-height:1.15}
+.borrar{display:block;margin:4px auto 0;min-height:44px;border:0;background:none;color:var(--muted);font:700 16px var(--fb);text-decoration:underline;cursor:pointer}
+.base{margin:14px 0;padding-left:20px;font-size:17px}.base li{margin:10px 0}.base a{color:var(--aquadk);font-weight:700}
+.aviso{margin:14px 0 0;padding:14px;border-radius:14px;background:var(--gumsoft);font-weight:700;font-size:17px}
+.mas:not(.per){margin-top:26px;padding-top:18px;border-top:2px solid var(--line)}.mas h3{margin:0;font:700 21px/1.2 var(--ft)}.mas .sbtn{margin-top:12px}
+#lImg{display:block;width:min(100%,46vh);height:auto;margin:14px auto;border-radius:14px}
+#dPremio .medallas{grid-template-columns:repeat(auto-fit,minmax(110px,130px));justify-content:center}
+#dPremio .postal{max-width:560px;margin-inline:auto}
+/* niños: los dientes empiezan con sarro y quedan limpios */
+body[data-estilo=n] .tooth.sucio{fill:light-dark(#f6e7b4,#cdb566);stroke:light-dark(#c9ad55,#93803c)}
+body[data-estilo=n] .tooth.limpio{fill:#fff;stroke:var(--aqua)}
+body[data-estilo=n] .tooth.on{fill:light-dark(#ffc4cf,#a8525f);stroke:var(--gum)}
+.brillo{fill:var(--aqua);display:none}body[data-estilo=n] .brillo.ve{display:inline}
+@media (prefers-reduced-motion:reduce){.tapa{transition:none}}
 </style>
 </head>
-<body data-screen="home">
+<body data-screen="home" data-estilo="a">
 <header class="top">
   <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6c-6 0-9 5-9 11 0 7 3 10 4 17 1 6 3 9 5 9 3 0 3-6 4-10 1-3 3-4 6-4s5 1 6 4c1 4 1 10 4 10 2 0 4-3 5-9 1-7 4-10 4-17 0-6-3-11-9-11-4 0-6 2-10 2S18 6 14 6z" fill="#fff"/><path d="M13 13c2-2 5-2 7-1" stroke="#0f9fb3" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
   <div><h1>Hora de cepillarse</h1><p>Guía de cepillado</p></div>
@@ -188,14 +241,73 @@ main{max-width:1100px;margin:0 auto;padding:16px max(3.5vw,12px) calc(32px + env
         <button class="sbtn" id="shCopy">Copiar enlace</button>
       </div>
       <input id="shUrl" class="url" readonly aria-label="Enlace de la app">
+      <a class="sbtn" href="conoce/" style="margin-top:10px">Conoce la app</a>
     </div>
     <div id="shProfile" hidden>
-      <h2>Tu perfil</h2>
-      <label class="lbl" for="pName">¿Cómo te llamamos?</label>
-      <input id="pName" class="field" maxlength="20" autocomplete="off" placeholder="Tu nombre o apodo">
-      <h3>Elige tu personaje</h3>
+      <h2 id="pTitle">Tu perfil</h2>
+      <label class="lbl" for="pName">Nombre o apodo</label>
+      <input id="pName" class="field" maxlength="20" autocomplete="off" placeholder="¿Cómo te llamamos?">
+      <h3>Estilo</h3>
+      <div class="op" id="pTipo">
+        <button type="button" data-t="n">Niños<small>Dientes que brillan y medallas</small></button>
+        <button type="button" data-t="a">Jóvenes y adultos<small>Una postal nueva cada mes</small></button>
+      </div>
+      <h3>Personaje</h3>
       <div id="pPets" class="pets"></div>
       <button class="big" id="pSave">Guardar</button>
+      <button class="borrar" id="pDel" type="button">Eliminar este perfil</button>
+    </div>
+    <div id="shSet" hidden>
+      <h2 id="setH"></h2>
+      <p class="muted" id="durInfo"></p>
+      <div id="durs" class="chips"></div>
+      <div style="margin-top:12px">
+        <label class="sw"><input type="checkbox" id="optVoice"><span>Voz que anuncia cada paso</span></label>
+        <label class="sw"><input type="checkbox" id="optBeep"><span>Pitido al cambiar de zona</span></label>
+      </div>
+      <button class="sbtn rojo" id="btnBorrar" type="button">Eliminar la app y sus datos</button>
+    </div>
+    <div id="shBorrar" hidden>
+      <div id="bAntes">
+        <h2>¿Eliminar la app y sus datos?</h2>
+        <p>Se borrará de este dispositivo: <b id="bQue"></b>, las medallas, las postales y los ajustes.</p>
+        <p class="aviso">No se puede deshacer y no hay otra copia.</p>
+        <p class="muted" id="bMal" role="alert"></p>
+        <div class="dos"><button class="sbtn" id="bNo" type="button">Cancelar</button><button class="sbtn rojo" id="bSi" type="button">Borrar todo</button></div>
+      </div>
+      <div id="bDespues" hidden>
+        <h2 id="bListo" tabindex="-1">Datos borrados</h2>
+        <p>Ya no queda nada guardado en este dispositivo.</p>
+        <h3>Si tienes el icono instalado</h3>
+        <p>Mantén pulsado el icono del diente y elige eliminar o desinstalar. Una web no puede quitarlo por ti.</p>
+        <button class="sbtn" id="bOtra" type="button" style="width:100%;margin-top:16px">Empezar de nuevo</button>
+      </div>
+    </div>
+    <div id="shInfo" hidden>
+      <h2>¿En qué se basa?</h2>
+      <p class="muted">Los pasos siguen recomendaciones publicadas por organizaciones de dentistas, pediatras y salud pública:</p>
+      <ul class="base">
+        <li><b>Dos minutos, dos veces al día,</b> con pasta con flúor: <a href="https://www.ada.org/resources/ada-library/oral-health-topics/home-oral-care" target="_blank" rel="noopener">ADA</a> y <a href="https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/" target="_blank" rel="noopener">NHS</a>.</li>
+        <li><b>Por fuera, por dentro, donde masticas y la lengua,</b> con el cepillo inclinado unos 45° hacia la encía: <a href="https://www.mouthhealthy.org/all-topics-a-z/brushing-your-teeth/" target="_blank" rel="noopener">ADA</a>.</li>
+        <li><b>Movimientos:</b> cortos y suaves para jóvenes y adultos; círculos para niños, porque son fáciles de aprender. Las asociaciones de dentistas no coinciden en una única técnica: <a href="https://pubmed.ncbi.nlm.nih.gov/25104719/" target="_blank" rel="noopener">British Dental Journal</a>.</li>
+        <li><b>Escupir sin enjuagar con mucha agua,</b> para que el flúor siga actuando: <a href="https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/" target="_blank" rel="noopener">NHS</a>.</li>
+        <li><b>Cantidad de pasta:</b> un grano de arroz antes de los 3 años y un guisante después: <a href="https://www.healthychildren.org/Spanish/healthy-living/oral-health/paginas/FAQ-Fluoride-and-Children.aspx" target="_blank" rel="noopener">Academia Americana de Pediatría</a>.</li>
+        <li><b>Entre los dientes, una vez al día,</b> con hilo o cepillo interdental, mejor antes de cepillarte: <a href="https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/" target="_blank" rel="noopener">NHS</a>.</li>
+      </ul>
+      <p class="muted">Los menores de 7 años necesitan que un adulto supervise el cepillado: <a href="https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/" target="_blank" rel="noopener">NHS</a>.</p>
+      <p class="muted">El orden de las zonas y los segundos de cada una son propios de esta app.</p>
+      <p class="aviso">Es una guía general: no la ha revisado un dentista y no sustituye sus indicaciones, sobre todo si llevas brackets o implantes, o tienes problemas de encías.</p>
+      <a class="sbtn" id="aLegal" href="conoce/legal/" style="margin-top:14px">Aviso legal y privacidad</a>
+    </div>
+    <div id="shLogro" hidden>
+      <h2>Compartir tu logro</h2>
+      <img id="lImg" alt="Imagen con tu logro" width="1080" height="1350">
+      <label class="sw"><input type="checkbox" id="lNombre"><span>Mostrar el nombre en la imagen</span></label>
+      <div class="sbtns">
+        <button class="sbtn primary" id="lShare">Compartir imagen</button>
+        <a class="sbtn" id="lSave" download="cepillado.png">Guardar imagen</a>
+      </div>
+      <p class="muted" id="lMsg" role="status"></p>
     </div>
     <div id="shInstall" hidden>
       <h2>Tenerla como una app</h2>
@@ -207,37 +319,31 @@ main{max-width:1100px;margin:0 auto;padding:16px max(3.5vw,12px) calc(32px + env
       <div id="stepsAnd"><h3>Android (Chrome)</h3><ol>
         <li>Pulsa el menú <b>⋮</b> arriba a la derecha.</li>
         <li>Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li></ol></div>
-      <button class="sbtn" id="shToShare" style="width:100%;margin-top:16px">Enviar el enlace a otro dispositivo</button>
+      <div class="dos"><button class="sbtn" id="shToShare">Enviar enlace</button><a class="sbtn" id="shConoce" href="conoce/">Conoce la app</a></div>
     </div>
   </div>
 </div>
 
 <main id="home" class="screen">
-  <div class="grid">
-    <div class="card profile">
-      <button class="avatar" id="avatar" aria-label="Cambiar personaje y nombre"><span id="avPet"></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M14 6l4 4"/></svg></i></button>
-      <div class="ptxt">
-        <h2 id="hello">Hola</h2>
-        <p class="muted" id="petLine"></p>
-        <button class="ghost" id="btnProfile">Cambiar</button>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Tiempo de cepillado</h2>
-      <p class="muted" id="durInfo"></p>
-      <div id="durs" class="chips"></div>
-      <div style="margin-top:12px">
-        <label class="sw"><input type="checkbox" id="optVoice"><span>Voz que anuncia cada paso</span></label>
-        <label class="sw"><input type="checkbox" id="optBeep"><span>Pitido al cambiar de zona</span></label>
-      </div>
-    </div>
+  <div class="card">
+    <div class="fila"><h2>¿Quién se cepilla?</h2><button class="ghost" id="btnProfile">Editar</button></div>
+    <div id="fam" class="fam"></div>
   </div>
+  <div class="card" id="premio"></div>
   <button id="start" class="big">Empezar</button>
   <div class="card">
     <h2 id="weekTitle">Tu semana</h2>
     <div id="week" class="week"></div>
     <p class="legend"><span><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.5" fill="var(--aqua)"/><g stroke="var(--aqua)" stroke-width="2" stroke-linecap="round"><path d="M10 1v2.5M10 16.5V19M1 10h2.5M16.5 10H19M3.6 3.6l1.8 1.8M14.6 14.6l1.8 1.8M3.6 16.4l1.8-1.8M14.6 5.4l1.8-1.8"/></g></svg>Mañana</span><span><svg viewBox="0 0 20 20"><path d="M13 2a8 8 0 1 0 5 13A7 7 0 0 1 13 2z" fill="var(--aqua)"/></svg>Noche</span><span>La estrella se gana al completar el tiempo de cepillado.</span></p>
     <p class="muted" id="sync"></p>
+  </div>
+  <div class="card fila">
+    <div><h2 id="setT"></h2><p class="muted" id="setS"></p></div>
+    <button class="ghost" id="btnSet">Ajustar</button>
+  </div>
+  <div class="dos pie">
+    <a class="sbtn" id="aConoce" href="conoce/">Conoce la app</a>
+    <button class="sbtn" id="btnInfo" type="button">¿En qué se basa?</button>
   </div>
   <button id="opinar" class="ghost" type="button">Opinar sobre la app</button>
 </main>
@@ -274,10 +380,20 @@ main{max-width:1100px;margin:0 auto;padding:16px max(3.5vw,12px) calc(32px + env
     <div class="hero" id="dPet"></div>
     <h2 id="dTitle">¡Dientes brillantes!</h2>
     <p id="dText" class="muted"></p>
+    <div id="dPremio"></div>
     <p class="stars" id="dStars"></p>
     <div class="callout sink"><span><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#fff"/><rect x="50" y="16" width="34" height="12" rx="6" fill="#9cb3b8"/><rect x="72" y="22" width="12" height="20" rx="5" fill="#9cb3b8"/><path d="M78 46v14" stroke="#7fd6e2" stroke-width="6" stroke-linecap="round"/><path d="M22 62h76c0 22-16 36-38 36S22 84 22 62z" fill="#e6f3f5" stroke="#0f9fb3" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="80" r="4" fill="#0f9fb3"/><path d="M36 70c6 4 12 4 18 0" stroke="#7fd6e2" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span><div><b>Consejo</b><p>Enjuaga el lavabo para que no queden restos de pasta. ¡Así queda limpio para el siguiente!</p></div></div>
     <p class="muted" id="dSave"></p>
     <button id="again" class="big">Volver al inicio</button>
+    <button id="dShare" class="ghost">Compartir mi logro</button>
+  </div>
+</main>
+
+<main id="logros" class="screen" hidden>
+  <div class="card">
+    <div class="fila"><h2 id="gTitle"></h2><button class="ghost" id="gBack">Volver</button></div>
+    <p class="muted" id="gText"></p>
+    <div id="gLista"></div>
   </div>
 </main>
 
@@ -287,56 +403,71 @@ window.__diag=function(m){var d=document.getElementById('diag');if(!d)return;d.s
 window.addEventListener('error',function(e){window.__diag((e.message||'?')+(e.lineno?' (línea '+e.lineno+':'+e.colno+')':''));});
 window.addEventListener('unhandledrejection',function(e){window.__diag('Promesa: '+(e.reason&&e.reason.message||e.reason));});
 </script>
+<script src="postales.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 
 /* ================= datos =================
-   La app habla con un "API" de 4 funciones (todas devuelven promesas):
-   inicio() → {correo,nombre,mascota,dur,nuevo} · preferencias(mascota,dur,nombre) · registrar([{f,t,p,d}]) · semana(desde) → {'AAAA-MM-DD':{m:1,n:1}}
-   Todo se guarda en el propio dispositivo (localStorage): no hace falta cuenta ni conexión. */
-const LocalAPI=(()=>{
- const K='cepillado-local';
- const rd=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
- const wr=o=>localStorage.setItem(K,JSON.stringify(o));
- return{
-  async inicio(){const o=rd();return{correo:'local',nombre:o.nombre||'',mascota:o.mascota||'gato',dur:o.dur||120,nuevo:!o.mascota}},
-  async preferencias(m,d,n){const o=rd();o.mascota=m;o.dur=d;if(n)o.nombre=n;wr(o);return true},
-  async registrar(items){const o=rd();o.log=o.log||{};for(const it of items)(o.log[it.f]=o.log[it.f]||{})[it.t]=1;wr(o);return true},
-  async semana(desde){const o=rd(),out={};for(const f in o.log||{})if(f>=desde)out[f]=o.log[f];return out}
- };
-})();
-const api=()=>LocalAPI;
-
+   Todo se guarda en el propio dispositivo (localStorage): no hace falta cuenta ni conexión.
+   D = {v, activo, lista:[{id,nombre,mascota,tipo,dur,log}]}
+     tipo: 'n' niños · 'a' jóvenes y adultos · '' todavía sin elegir
+     log:  {'AAAA-MM-DD':{m:1,n:1}} (m = mañana, n = noche) */
+const KP='cepillado-perfiles',MAXP=8;
+const CAMBIO={rana:'caballo',pulpo:'perro',pinguino:'conejo'}; // personajes sin dientes que se sustituyeron
 const PETS=[
- {id:'gato',n:'Gato',c:'#f4a340'},{id:'oso',n:'Oso',c:'#a8744f'},{id:'rana',n:'Rana',c:'#5fb944'},
- {id:'pinguino',n:'Pingüino',c:'#2f3d4f'},{id:'zorro',n:'Zorro',c:'#e8682c'},{id:'pulpo',n:'Pulpo',c:'#9466d4'}];
+ {id:'gato',n:'Gato',c:'#f4a340'},{id:'perro',n:'Perro',c:'#d39a5b'},{id:'caballo',n:'Caballo',c:'#a8683f'},
+ {id:'conejo',n:'Conejo',c:'#b7c1ce'},{id:'zorro',n:'Zorro',c:'#e8682c'},{id:'oso',n:'Oso',c:'#a8744f'}];
 const DURS=[60,90,120,150,180,240];
+/* h = indicación; ha = la misma para jóvenes y adultos, cuando cambia la técnica (ver «¿En qué se basa?») */
 const Z=[
- {arch:'u',side:'r',face:'o',s:'Arriba · tu derecha',t:'Por fuera',h:'Cepillo inclinado hacia la encía, círculos pequeños y suaves.',w:1},
+ {arch:'u',side:'r',face:'o',s:'Arriba · tu derecha',t:'Por fuera',h:'Cepillo inclinado hacia la encía, círculos pequeños y suaves.',ha:'Cepillo inclinado unos 45° hacia la encía, movimientos cortos y suaves.',w:1},
  {arch:'u',side:'r',face:'i',s:'Arriba · tu derecha',t:'Por dentro',h:'Muelas: movimientos cortos hacia el paladar. Dientes de delante: cepillo en vertical, de la encía hacia abajo.',w:1},
  {arch:'u',side:'l',face:'o',s:'Arriba · tu izquierda',t:'Por fuera',h:'Llega bien hasta la última muela.',w:1},
  {arch:'u',side:'l',face:'i',s:'Arriba · tu izquierda',t:'Por dentro',h:'Muelas: movimientos cortos hacia el paladar. Dientes de delante: cepillo en vertical, de la encía hacia abajo.',w:1},
- {arch:'l',side:'l',face:'o',s:'Abajo · tu izquierda',t:'Por fuera',h:'Círculos suaves, rozando la encía.',w:1},
+ {arch:'l',side:'l',face:'o',s:'Abajo · tu izquierda',t:'Por fuera',h:'Círculos suaves, rozando la encía.',ha:'Movimientos cortos y suaves, rozando la encía.',w:1},
  {arch:'l',side:'l',face:'i',s:'Abajo · tu izquierda',t:'Por dentro',h:'Muelas: cepillo inclinado hacia la lengua. Dientes de delante: cepillo en vertical, de la encía hacia arriba.',w:1},
  {arch:'l',side:'r',face:'o',s:'Abajo · tu derecha',t:'Por fuera',h:'Sin apretar fuerte: suave también limpia.',w:1},
  {arch:'l',side:'r',face:'i',s:'Abajo · tu derecha',t:'Por dentro',h:'Muelas: cepillo inclinado hacia la lengua. Dientes de delante: cepillo en vertical, de la encía hacia arriba.',w:1},
  {chew:1,s:'Arriba y abajo',t:'Donde masticas',h:'Frota de delante hacia atrás sobre las muelas.',w:1.5},
  {tongue:1,s:'Para terminar',t:'La lengua',h:'De atrás hacia delante, con suavidad.',w:.5}];
 const WSUM=Z.reduce((a,z)=>a+z.w,0);
-const PRE={s:'Antes de empezar',t:'Pon la pasta',h:'Una cantidad del tamaño de un guisante es suficiente. El tiempo empieza cuando pulses el botón.',btn:'¡Listo, empezar!',ill:'paste',say:'Pon la pasta en el cepillo. Pulsa el botón cuando estés listo.'};
+const PRE={s:'Antes de empezar',t:'Pon la pasta',h:'Una cantidad del tamaño de un guisante es suficiente (menores de 3 años: un grano de arroz). El tiempo empieza cuando pulses el botón.',btn:'¡Listo, empezar!',ill:'paste',say:'Pon la pasta en el cepillo. Pulsa el botón cuando estés listo.'};
 const POST=[
  {s:'Al terminar · 1 de 2',t:'Escupe la pasta',h:'',btn:'Siguiente',ill:'cup',tip:{t:'Consejo',x:'Escupe la pasta, pero no te enjuagues con mucha agua, así el flúor sigue protegiendo.'},say:'Escupe la pasta, pero no te enjuagues con mucha agua, así el flúor sigue protegiendo.'},
  {s:'Al terminar · 2 de 2',t:'Enjuaga el cepillo',h:'Bajo el grifo hasta que no quede pasta. Sacúdelo y déjalo de pie para que se seque.',btn:'Terminar',ill:'tap',say:'Enjuaga el cepillo y déjalo de pie para que se seque.'}];
 const CHEER=['¡Dientes brillantes!','¡Sonrisa de diez!','¡Misión cumplida!','¡Boca impecable!'];
 
 const KEY='cepillado-v3';
-let S={pet:'gato',dur:120,voice:true,beep:true,pend:[],me:null};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-if(!Array.isArray(S.pend))S.pend=[];
-for(const it of S.pend)it.c='local'; // cepillados que quedaron en cola de la versión con cuenta
+let S={voice:true,beep:true};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');S={...S,...o}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let WEEK=null,LOADERR='',READY=false;
+let D,LOADERR='',SUCIO=false;
+const nuevoPerfil=o=>({id:'p'+Date.now().toString(36),nombre:'',mascota:'gato',tipo:'',dur:120,log:{},...o});
+/* la primera vez pasa al nuevo formato lo que ya había (la clave antigua se conserva como copia) */
+function cargar(){
+ let raw=null;
+ try{
+  raw=localStorage.getItem(KP);
+  if(raw){const d=JSON.parse(raw);if(!d||!Array.isArray(d.lista)||!d.lista.length)throw new Error('formato');D=d}
+  else{
+   const o=JSON.parse(localStorage.getItem('cepillado-local')||'{}'),log=o.log||{};
+   D={v:1,lista:[nuevoPerfil({nombre:o.nombre||'',mascota:o.mascota||'gato',dur:o.dur||120,log})]};
+   D.activo=D.lista[0].id;
+   if(Object.keys(o).length)guardar();
+  }
+ }catch(e){
+  if(raw)try{localStorage.setItem(KP+'-copia',raw)}catch(_){}
+  LOADERR='No se pudieron leer los datos guardados en este dispositivo.';
+  if(!D){D={v:1,lista:[nuevoPerfil()]};D.activo=D.lista[0].id}
+ }
+ for(const p of D.lista){p.mascota=CAMBIO[p.mascota]||p.mascota;p.log=p.log||{}}
+}
+function guardar(){try{localStorage.setItem(KP,JSON.stringify(D));SUCIO=false;return true}catch(e){SUCIO=true;return false}}
+const yo=()=>D.lista.find(p=>p.id===D.activo)||D.lista[0];
+const estilo=p=>p.tipo==='n'?'n':'a';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nomPet=id=>(PETS.find(p=>p.id===id)||PETS[0]).n;
 
 /* ================= dibujos ================= */
 const EYES=`<circle cx="39" cy="52" r="5.2" fill="#1d2630"/><circle cx="61" cy="52" r="5.2" fill="#1d2630"/><circle cx="40.6" cy="50.4" r="1.7" fill="#fff"/><circle cx="62.6" cy="50.4" r="1.7" fill="#fff"/>`;
@@ -345,12 +476,13 @@ function pet(id){
  const p=PETS.find(x=>x.id===id)||PETS[0],c=p.c;let b='';
  if(id==='gato')b=`<path d="M20 42 L26 10 L47 30Z M80 42 L74 10 L53 30Z" fill="${c}"/><path d="M26 34 L29 18 L39 29Z M74 34 L71 18 L61 29Z" fill="#ffc9d1"/><circle cx="50" cy="56" r="32" fill="${c}"/><ellipse cx="50" cy="66" rx="17" ry="11" fill="#fde3c2"/>${EYES}${SMILE}<g stroke="#7a4a1e" stroke-width="1.5" stroke-linecap="round"><path d="M22 60h12M22 66l12-2M78 60H66M78 66l-12-2"/></g>`;
  else if(id==='oso')b=`<circle cx="25" cy="30" r="12" fill="${c}"/><circle cx="75" cy="30" r="12" fill="${c}"/><circle cx="25" cy="30" r="6" fill="#e3b58f"/><circle cx="75" cy="30" r="6" fill="#e3b58f"/><circle cx="50" cy="56" r="32" fill="${c}"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#e3b58f"/><ellipse cx="50" cy="60" rx="4.5" ry="3" fill="#3a2418"/>${EYES}${SMILE}`;
- else if(id==='rana')b=`<circle cx="33" cy="34" r="14" fill="${c}"/><circle cx="67" cy="34" r="14" fill="${c}"/><ellipse cx="50" cy="60" rx="38" ry="28" fill="${c}"/><circle cx="33" cy="33" r="8.5" fill="#fff"/><circle cx="67" cy="33" r="8.5" fill="#fff"/><circle cx="34" cy="34" r="4.5" fill="#1d2630"/><circle cx="68" cy="34" r="4.5" fill="#1d2630"/><path d="M30 62 Q50 82 70 62 Z" fill="#7a2233"/><rect x="44" y="62" width="12" height="5" rx="1.2" fill="#fff"/><circle cx="24" cy="62" r="4" fill="#ff9bab" opacity=".7"/><circle cx="76" cy="62" r="4" fill="#ff9bab" opacity=".7"/>`;
- else if(id==='pinguino')b=`<circle cx="50" cy="54" r="34" fill="${c}"/><circle cx="40" cy="58" r="17" fill="#fff"/><circle cx="60" cy="58" r="17" fill="#fff"/><ellipse cx="50" cy="68" rx="20" ry="15" fill="#fff"/>${EYES}<path d="M42 62 L58 62 L50 72Z" fill="#f6a53a"/>`;
- else if(id==='zorro')b=`<path d="M18 46 L22 8 L46 32Z M82 46 L78 8 L54 32Z" fill="${c}"/><path d="M24 34 L26 18 L37 30Z M76 34 L74 18 L63 30Z" fill="#3b2316"/><circle cx="50" cy="56" r="32" fill="${c}"/><path d="M18 60 Q34 58 50 86 Q66 58 82 60 Q70 84 50 88 Q30 84 18 60Z" fill="#fff6ec"/>${EYES}<ellipse cx="50" cy="64" rx="4.5" ry="3.2" fill="#2a1a12"/><path d="M43 72 Q50 78 57 72" stroke="#7a2233" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
- else b=`<g fill="${c}"><ellipse cx="22" cy="80" rx="8" ry="10"/><ellipse cx="38" cy="85" rx="8" ry="10"/><ellipse cx="62" cy="85" rx="8" ry="10"/><ellipse cx="78" cy="80" rx="8" ry="10"/><ellipse cx="50" cy="50" rx="34" ry="34"/></g><circle cx="30" cy="34" r="4" fill="#fff" opacity=".35"/>${EYES}${SMILE}`;
- return `<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
+ else if(id==='perro')b=`<path d="M30 28Q8 26 8 54q0 18 12 18 12-2 14-24z M70 28q22-2 22 26 0 18-12 18-12-2-14-24z" fill="#7d4f26"/><circle cx="50" cy="54" r="31" fill="${c}"/><circle cx="62" cy="50" r="13" fill="#f3dcc0"/><ellipse cx="50" cy="68" rx="20" ry="15" fill="#fbeedd"/>${EYES}<ellipse cx="50" cy="60" rx="6" ry="4" fill="#2a1a12"/><path d="M36 67 Q50 88 64 67Z" fill="#7a2233"/><path d="M40 67h20l-2 5H42z" fill="#fff"/><path d="M46.700 67v5M53.300 67v5" stroke="#d9c9c0" stroke-width=".8"/><path d="M45 77q5-4 10 0-5 5-10 0z" fill="#f58a9b"/>`;
+ else if(id==='caballo')b=`<path d="M30 30L27 6L44 20Z M70 30L73 6L56 20Z" fill="${c}"/><path d="M32 24L30 12L39 20Z M68 24L70 12L61 20Z" fill="#e0b48c"/><path d="M29 34q0-18 21-18t21 18l-3 34H32z" fill="${c}"/><path d="M46 20h8l2 34q-6 8-12 0z" fill="#fff6ec"/><path d="M50 6q-13 2-11 16 2 10 9 16 0-8 5-12 8-6 5-14-3-6-8-6z" fill="#4a2a18"/><circle cx="36" cy="44" r="5.200" fill="#1d2630"/><circle cx="64" cy="44" r="5.200" fill="#1d2630"/><circle cx="37.600" cy="42.400" r="1.700" fill="#fff"/><circle cx="65.600" cy="42.400" r="1.700" fill="#fff"/><ellipse cx="50" cy="75" rx="25" ry="19" fill="#e6bd97"/><ellipse cx="40" cy="65" rx="3" ry="2.200" fill="#5a3320"/><ellipse cx="60" cy="65" rx="3" ry="2.200" fill="#5a3320"/><path d="M33 73Q50 98 67 73Z" fill="#7a2233"/><path d="M38 73h24l-3 8H41z" fill="#fff"/><path d="M44 73v8M50 73v8M56 73v8" stroke="#cbbcb0" stroke-width=".9"/>`;
+ else if(id==='conejo')b=`<ellipse cx="36" cy="24" rx="9.500" ry="22" fill="${c}" transform="rotate(-8 36 24)"/><ellipse cx="64" cy="24" rx="9.500" ry="22" fill="${c}" transform="rotate(8 64 24)"/><ellipse cx="36" cy="25" rx="4.500" ry="15" fill="#ffc9d1" transform="rotate(-8 36 25)"/><ellipse cx="64" cy="25" rx="4.500" ry="15" fill="#ffc9d1" transform="rotate(8 64 25)"/><circle cx="50" cy="62" r="30" fill="${c}"/><ellipse cx="42" cy="72" rx="11" ry="9" fill="#f4f7fa"/><ellipse cx="58" cy="72" rx="11" ry="9" fill="#f4f7fa"/><g transform="translate(0 5)">${EYES}</g><path d="M45.500 64h9l-4.500 5z" fill="#f2768a"/><path d="M40 73Q50 86 60 73Z" fill="#7a2233"/><path d="M44.500 73h11v9h-11z" fill="#fff" stroke="#cdd5de" stroke-width=".8"/><path d="M50 73v9" stroke="#b5bfca" stroke-width="1"/><circle cx="27" cy="68" r="4" fill="#ff9bab" opacity=".6"/><circle cx="73" cy="68" r="4" fill="#ff9bab" opacity=".6"/>`;
+ else if(id==='zorro')b=`<path d="M18 46 L22 8 L46 32Z M82 46 L78 8 L54 32Z" fill="${c}"/><path d="M24 34 L26 18 L37 30Z M76 34 L74 18 L63 30Z" fill="#3b2316"/><circle cx="50" cy="56" r="32" fill="${c}"/><path d="M18 60 Q34 58 50 86 Q66 58 82 60 Q70 84 50 88 Q30 84 18 60Z" fill="#fff6ec"/>${EYES}<ellipse cx="50" cy="64" rx="4.5" ry="3.2" fill="#2a1a12"/><path d="M40 70 Q50 84 60 70 Z" fill="#7a2233"/><path d="M43 70h14l-1 4H44z" fill="#fff"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
 }
+const HILO=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#fff"/><path d="M34 34c-10 0-14 8-14 18 0 12 5 16 7 28 1 8 4 12 7 12 5 0 4-14 10-14s5 14 10 14c3 0 6-4 7-12 2-12 3-16 3-28 0-12-6-18-15-18-6 0-9 2-15 0zM84 34c-10 0-16 6-16 18s2 16 4 28c1 8 4 12 7 12 5 0 4-14 9-14" fill="#e6f3f5" stroke="#0f9fb3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M66 14v76" stroke="#f2556d" stroke-width="4" stroke-linecap="round"/></svg>`;
 const TIPICON=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#fff"/><path d="M60 24c-14 22-26 36-26 52a26 26 0 0 0 52 0c0-16-12-30-26-52z" fill="#7fd6e2"/><path d="M50 74a12 12 0 0 0 10 14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M28 28l64 64" stroke="#f2556d" stroke-width="9" stroke-linecap="round"/></svg>`;
 const ILLU={
  paste:`<g class="bob"><path d="M150 52c-14-22 10-40 26-26 18-18 46 4 30 24 20 6 14 34-6 34H112c-22 0-26-28-6-34-8-18 18-30 30-16z" fill="#fff" stroke="#9cc4cb" stroke-width="3"/><path d="M128 58c10-6 22-6 32 0s22 6 32 0" stroke="#7fd6e2" stroke-width="7" fill="none" stroke-linecap="round"/></g>
@@ -374,67 +506,180 @@ const SUNI=SUN.replaceAll('#fff','var(--muted)'),MOONI=MOON.replaceAll('#fff','v
 
 const fmt=s=>{const m=Math.floor(s/60),r=Math.round(s%60);return r?`${m}:${String(r).padStart(2,'0')}`:`${m} min`};
 const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const since=()=>{const d=new Date();d.setDate(d.getDate()-6);return dkey(d)};
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const dmas=(k,n)=>{const[y,m,d]=k.split('-').map(Number);return dkey(new Date(y,m-1,d+n,12))};
+const diasMes=ym=>{const[y,m]=ym.split('-').map(Number);return new Date(y,m,0).getDate()};
+const plural=(n,u)=>`${n} ${u}${n===1?'':'s'}`;
+
+/* ================= logros: todo se calcula a partir del registro ================= */
+function stats(log){
+ const uno=k=>!!(log[k]&&(log[k].m||log[k].n)),dos=k=>!!(log[k]&&log[k].m&&log[k].n);
+ const o={total:0,noches:0,mejor:0,llenos:0,racha:0,meses:{},mesPerfecto:false};let r=0,l=0,prev='';
+ for(const k of Object.keys(log).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&uno(k)).sort()){
+  const e=log[k],sigue=prev&&dmas(prev,1)===k,ym=k.slice(0,7);
+  o.total+=(e.m?1:0)+(e.n?1:0);o.noches+=e.n?1:0;
+  r=sigue?r+1:1;l=dos(k)?(sigue?l+1:1):0;
+  o.mejor=Math.max(o.mejor,r);o.llenos=Math.max(o.llenos,l);
+  o.meses[ym]=(o.meses[ym]||0)+(dos(k)?1:0);prev=k}
+ o.mesPerfecto=Object.keys(o.meses).some(ym=>o.meses[ym]===diasMes(ym));
+ let k=dkey(new Date());if(!uno(k))k=dmas(k,-1); // la racha no se rompe hasta que acaba el día
+ while(uno(k)){o.racha++;k=dmas(k,-1)}
+ return o;
+}
+function medallas(log){
+ const e=stats(log),ym=dkey(new Date()).slice(0,7),dm=diasMes(ym);
+ return[['1','Primer cepillado',e.total,1],['7','Una semana seguida',e.mejor,7],['14','Semana completa',e.llenos,7],
+  ['10','10 noches',e.noches,10],['50','50 cepillados',e.total,50],['30','Un mes seguido',e.mejor,30],
+  ['100','100 cepillados',e.total,100],['★','Mes perfecto',e.mesPerfecto?dm:Math.min(dm-1,e.meses[ym]||0),dm],['365','Un año seguido',e.mejor,365]]
+  .map(([i,n,v,meta])=>({i,n,v:Math.min(v,meta),meta,ok:v>=meta}));
+}
+const medSvg=(m,nueva)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 3l10 7 12-1 5 11 10 7-2 13 2 13-10 7-5 11-12-1-10 7-10-7-12 1-5-11-10-7 2-13-2-13 10-7 5-11 12 1z" fill="${m.ok?(nueva?'#c63a52':'#0a7584'):'#dbe8ea'}"/><circle cx="40" cy="40" r="25" fill="${m.ok?(nueva?'#f2556d':'#0f9fb3'):'#f0f6f7'}"/><text x="40" y="49" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${m.i.length>2?21:25}" fill="${m.ok?'#fff':'#5a757c'}">${m.i}</text></svg>`;
+const medHtml=(m,nueva)=>`<div class="med">${medSvg(m,nueva)}<span>${m.n}</span><small>${nueva?'Nueva':m.ok?'Ganada':`${m.v} de ${m.meta}`}</small></div>`;
+
+/* postal del mes: cada día es una pieza. Un cepillado la deja velada; mañana y noche la descubren del todo */
+const velo=e=>{const n=e?(e.m?1:0)+(e.n?1:0):0;return n===2?0:n?.6:1};
+function postal(log,ym,hoy,antes){
+ const[y,m]=ym.split('-').map(Number),dm=diasMes(ym),off=(new Date(y,m-1,1).getDay()+6)%7,filas=Math.ceil((off+dm)/7),w=300/7,h=200/filas;
+ let t='',marco='';
+ for(let d=1;d<=dm;d++){const k=`${ym}-${String(d).padStart(2,'0')}`,i=off+d-1,x=(i%7)*w,yy=Math.floor(i/7)*h,o=k===hoy&&antes!=null?antes:velo(log[k]);
+  const caja=`x="${x.toFixed(2)}" y="${yy.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}"`;
+  if(o||k===hoy)t+=`<g${k===hoy?' class="tapa"':''} opacity="${o}"><rect ${caja} fill="#d3e1e4" stroke="#fff"/><text x="${(x+w/2).toFixed(1)}" y="${(yy+h/2+5).toFixed(1)}" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="14" fill="#3b5860">${d}</text></g>`;
+  if(k===hoy)marco=`<rect x="${(x+1.5).toFixed(2)}" y="${(yy+1.5).toFixed(2)}" width="${(w-3).toFixed(2)}" height="${(h-3).toFixed(2)}" fill="none" stroke="#e2483d" stroke-width="3"/>`}
+ const v=stats(log).meses[ym]||0;
+ return `<svg xmlns="http://www.w3.org/2000/svg" class="postal" viewBox="0 0 300 200" role="img" aria-label="Postal de ${MES[m-1]}: ${v} de ${dm} días completos">${POSTALES[m-1].s}${t}${marco}</svg>`;
+}
+const nomMes=ym=>`${MES[+ym.slice(5)-1]} ${ym.slice(0,4)}`;
 
 /* ================= inicio ================= */
+function aplicarEstilo(){const e=estilo(yo());document.body.dataset.estilo=e;document.querySelector('meta[name=theme-color]').content=e==='a'?'#0d3f4a':'#0f9fb3'}
 function renderHome(){
- $('avPet').innerHTML=pet(S.pet);
- $('petLine').textContent='Tu personaje: '+(PETS.find(p=>p.id===S.pet)||PETS[0]).n;
- $('durs').innerHTML=DURS.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${d===S.dur}">${fmt(d)}${d===120?'<small>recomendado</small>':''}</button>`).join('');
- const u=S.dur/WSUM;
- $('durInfo').textContent=`10 zonas · unos ${Math.round(u)} s por zona. Poner la pasta y enjuagar no cuentan.`;
+ const p=yo(),e=stats(p.log),hoy=dkey(new Date()),ym=hoy.slice(0,7);
+ aplicarEstilo();
+ $('fam').innerHTML=D.lista.map(q=>`<button class="per" data-id="${esc(q.id)}" aria-pressed="${q===p}"><span>${pet(q.mascota)}</span>${esc(q.nombre||nomPet(q.mascota))}</button>`).join('')+
+  (D.lista.length<MAXP?`<button class="per mas" data-id="+"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Añadir</button>`:'');
+ const racha=e.racha?`Racha: ${plural(e.racha,'día')}`:'Hoy empieza tu racha';
+ if(estilo(p)==='a')
+  $('premio').innerHTML=`<div class="fila"><h2>Postal de ${MES[+ym.slice(5)-1].toLowerCase()}</h2><b>${racha}</b></div>${postal(p.log,ym,hoy)}<p class="muted">Cada día descubres una pieza: la mitad por la mañana y la otra por la noche.</p><div class="dos"><button class="sbtn" data-ver>Ver álbum</button><button class="sbtn" data-comp>Compartir</button></div>`;
+ else{const m=medallas(p.log);
+  $('premio').innerHTML=`<div class="racha"><b>${e.racha}</b><div><p>${e.racha===1?'día seguido':'días seguidos'}</p><p class="muted">Tu mejor racha: ${plural(e.mejor,'día')}</p><p class="muted">${m.filter(x=>x.ok).length} de ${m.length} medallas</p></div></div><div class="dos"><button class="sbtn" data-ver>Ver medallas</button><button class="sbtn" data-comp>Compartir</button></div>`}
+ $('durs').innerHTML=DURS.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${d===p.dur}">${fmt(d)}${d===120?'<small>recomendado</small>':''}</button>`).join('');
+ const u=Math.round(p.dur/WSUM);
+ $('durInfo').textContent=`10 zonas · unos ${u} s por zona. Poner la pasta y enjuagar no cuentan. Se recuerda para cada persona.`;
+ $('setT').textContent=/min/.test(fmt(p.dur))?fmt(p.dur):fmt(p.dur)+' min';
+ $('setH').textContent='Tiempo de cepillado'+(p.nombre?` de ${p.nombre}`:'');
+ $('setS').textContent=S.voice&&S.beep?'Con voz y pitido':S.voice?'Con voz':S.beep?'Con pitido':'Sin sonido';
  $('optVoice').checked=S.voice;$('optBeep').checked=S.beep;
- $('hello').textContent=S.me&&S.me.nombre?`Hola, ${S.me.nombre}`:'Hola';
- $('start').disabled=!(READY||S.me);
  renderWeek();
 }
-const myPend=()=>S.me?S.pend.filter(it=>it.c===S.me.correo):[];
 function renderWeek(){
- const L=['D','L','M','X','J','V','S'],now=new Date(),log=JSON.parse(JSON.stringify(WEEK||{}));
- const mine=myPend();for(const it of mine)(log[it.f]=log[it.f]||{})[it.t]=1;
- let html='',n=0;
- $('sync').textContent=LOADERR?LOADERR:
-  mine.length?`${mine.length} cepillado${mine.length>1?'s':''} pendiente${mine.length>1?'s':''} de guardar en este dispositivo.`:
-  WEEK?'':'Cargando estrellas…';
+ const L=['D','L','M','X','J','V','S'],now=new Date(),log=yo().log;let html='',n=0;
+ $('sync').textContent=SUCIO?'Hay cambios sin guardar en este dispositivo. Se volverá a intentar.':LOADERR;
  for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const e=log[dkey(d)]||{};n+=(e.m?1:0)+(e.n?1:0);
   html+=`<div class="day${i===0?' today':''}"><b>${i===0?'Hoy':L[d.getDay()]}</b><div class="dot${e.m?' on':''}" title="Mañana">${e.m?SUN:SUNI}</div><div class="dot${e.n?' on':''}" title="Noche">${e.n?MOON:MOONI}</div></div>`}
- $('week').innerHTML=html;
- $('weekTitle').textContent=`Tu semana · ${n} de 14`;
+ $('week').innerHTML=html;$('weekTitle').textContent=`Tu semana · ${n} de 14`;
  return n;
 }
-async function boot(){
- try{
-  const d=await api().inicio();
-  const changed=!S.me||S.me.correo!==d.correo;
-  S.me={correo:d.correo,nombre:d.nombre||'',nuevo:!!d.nuevo};S.pet=d.mascota||S.pet;S.dur=d.dur||S.dur;save();
-  READY=true;LOADERR='';if(changed)WEEK=null;renderHome();
-  if(d.nuevo&&$('sheet').hidden)openProfile();
-  if(myPend().length)await flush();else await loadWeek();
- }catch(e){READY=false;LOADERR='No se pudieron leer los datos guardados: '+((e&&e.message)||'error desconocido')+'.';renderHome()}
-}
-async function loadWeek(){
- try{WEEK=await api().semana(since())||{};LOADERR=''}catch(e){LOADERR='No se pudieron cargar las estrellas guardadas en este dispositivo.'}
- renderWeek();
-}
-async function flush(){
- const mine=myPend();if(!mine.length)return true;
- try{await api().registrar(mine.map(({f,t,p,d})=>({f,t,p,d})));S.pend=S.pend.filter(it=>!mine.includes(it));save();await loadWeek();return true}
- catch(e){renderWeek();return false}
-}
-function savePrefs(){if(READY)api().preferencias(S.pet,S.dur,S.me&&S.me.nombre).catch(()=>{})}
-/* perfil: nombre + personaje */
-let draftPet=null;
-function renderPicker(){$('pPets').innerHTML=PETS.map(p=>`<button class="pet" data-p="${p.id}" aria-pressed="${p.id===draftPet}">${pet(p.id)}${p.n}</button>`).join('')}
-function openProfile(){draftPet=S.pet;$('pName').value=(S.me&&S.me.nombre)||'';renderPicker();openSheet('profile')}
-$('pPets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;draftPet=b.dataset.p;renderPicker()});
+$('fam').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;
+ if(b.dataset.id==='+')return openProfile(true);
+ D.activo=b.dataset.id;guardar();renderHome();if(!yo().tipo)openProfile()});
+$('premio').addEventListener('click',e=>{if(e.target.closest('[data-ver]'))verLogros();else if(e.target.closest('[data-comp]'))compartirLogro()});
+$('btnSet').addEventListener('click',()=>openSheet('set'));
+$('btnInfo').addEventListener('click',()=>openSheet('info'));
+
+/* perfil: nombre, estilo y personaje */
+let borr=null;
+function renderPicker(){
+ $('pPets').innerHTML=PETS.map(p=>`<button class="pet" data-p="${p.id}" aria-pressed="${p.id===borr.mascota}">${pet(p.id)}${p.n}</button>`).join('');
+ for(const b of $('pTipo').children)b.setAttribute('aria-pressed',b.dataset.t===borr.tipo)}
+function openProfile(nuevo){
+ const p=yo();
+ borr=nuevo===true?{nuevo:true,mascota:(PETS.find(x=>!D.lista.some(q=>q.mascota===x.id))||PETS[0]).id,tipo:'a'}:{mascota:p.mascota,tipo:estilo(p)};
+ $('pTitle').textContent=borr.nuevo?'Nuevo perfil':'Tu perfil';$('pName').value=borr.nuevo?'':p.nombre;
+ $('pDel').hidden=!!borr.nuevo||D.lista.length<2;$('pDel').textContent='Eliminar este perfil';
+ renderPicker();openSheet('profile')}
+$('pPets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;borr.mascota=b.dataset.p;renderPicker()});
+$('pTipo').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;borr.tipo=b.dataset.t;renderPicker()});
 $('pSave').addEventListener('click',()=>{
- const n=$('pName').value.replace(/\s+/g,' ').trim().slice(0,20);
- S.pet=draftPet||S.pet;if(S.me){S.me.nombre=n||S.me.nombre;S.me.nuevo=false}save();renderHome();savePrefs();closeSheet()});
-$('avatar').addEventListener('click',openProfile);
-$('btnProfile').addEventListener('click',openProfile);
-$('durs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.dur=+b.dataset.d;save();renderHome();savePrefs()});
-$('optVoice').addEventListener('change',e=>{S.voice=e.target.checked;save()});
-$('optBeep').addEventListener('change',e=>{S.beep=e.target.checked;save()});
+ const nombre=$('pName').value.replace(/\s+/g,' ').trim().slice(0,20);
+ if(borr.nuevo){const p=nuevoPerfil();D.lista.push(p);D.activo=p.id}
+ const p=yo();p.nombre=nombre||p.nombre;p.mascota=borr.mascota;p.tipo=borr.tipo;
+ guardar();renderHome();closeSheet()});
+/* se pide confirmar en el mismo botón, porque se borran también sus estrellas */
+$('pDel').addEventListener('click',()=>{const p=yo(),b=$('pDel');
+ if(!b.dataset.ok){b.dataset.ok=1;b.textContent=`Pulsa otra vez para borrar a ${p.nombre||nomPet(p.mascota)} y sus ${stats(p.log).total} cepillados`;return}
+ D.lista=D.lista.filter(q=>q!==p);D.activo=D.lista[0].id;guardar();renderHome();closeSheet()});
+$('btnProfile').addEventListener('click',()=>openProfile());
+$('durs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;yo().dur=+b.dataset.d;guardar();renderHome()});
+$('optVoice').addEventListener('change',e=>{S.voice=e.target.checked;save();renderHome()});
+$('optBeep').addEventListener('change',e=>{S.beep=e.target.checked;save();renderHome()});
+
+/* álbum de postales o medallas */
+function verLogros(){
+ const p=yo(),e=stats(p.log),hoy=dkey(new Date()),act=hoy.slice(0,7);
+ if(estilo(p)==='a'){
+  const ms=[...new Set([act,...Object.keys(e.meses)])].sort().reverse();
+  $('gTitle').textContent='Tu álbum';$('gText').textContent=`${plural(e.total,'cepillado')} · Mejor racha: ${plural(e.mejor,'día')}`;
+  $('gLista').innerHTML=`<div class="album">${ms.map(ym=>`<div>${postal(p.log,ym,ym===act?hoy:'')}<h3>${POSTALES[+ym.slice(5)-1].n}</h3><p class="muted">${nomMes(ym)} · ${e.meses[ym]||0} de ${diasMes(ym)} días completos</p><button class="sbtn" data-mes="${ym}" style="width:100%;margin-top:8px">Compartir</button></div>`).join('')}</div>
+   <div class="mas"><h3>¿Te gustaría tener más postales?</h3><p class="muted">Se abre WhatsApp con el mensaje escrito. Envíaselo a quien te compartió la app.</p><a class="sbtn" id="gMas" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`¡Hola! Me gustaría tener más postales en Hora de cepillarse. Ahora voy por la de ${MES[+act.slice(5)-1].toLowerCase()}: ${POSTALES[+act.slice(5)-1].n.toLowerCase()}.`)}">Pedir más postales</a></div>`;
+ }else{
+  $('gTitle').textContent='Tus medallas';$('gText').textContent=`${plural(e.total,'cepillado')} · Mejor racha: ${plural(e.mejor,'día')}`;
+  $('gLista').innerHTML=`<div class="medallas">${medallas(p.log).map(m=>medHtml(m)).join('')}</div><button class="big" data-mes="">Compartir mis medallas</button>`}
+ show('logros')}
+$('gLista').addEventListener('click',e=>{const b=e.target.closest('[data-mes]');if(b)compartirLogro(b.dataset.mes)});
+$('gBack').addEventListener('click',()=>{renderHome();show('home')});
+
+/* ================= compartir el logro como imagen (se dibuja en el propio dispositivo) ================= */
+let logro=null;
+const aImagen=(svg,w,h)=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>mal(new Error('imagen'));
+ i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ',`<svg width="${w}" height="${h}" `))});
+async function dibujarLogro(p,ym,conNombre){
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d'),a=estilo(p)==='a',e=stats(p.log);
+ const FT=a?'"Josefin Sans"':'Fredoka',FB=a?'"Nunito Sans"':'Nunito';
+ await Promise.race([Promise.all([`700 90px ${FT}`,`700 40px ${FB}`].map(f=>document.fonts.load(f))).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+ const tx=(t,cx,y,px,col,f=FT,al='center',max=960)=>{x.textAlign=al;x.fillStyle=col;do{x.font=`700 ${px}px ${f},sans-serif`;px-=2}while(x.measureText(t).width>max&&px>20);x.fillText(t,cx,y)};
+ const de=conNombre&&p.nombre?` de ${p.nombre}`:'';
+ if(a){
+  const dm=diasMes(ym),v=e.meses[ym]||0;
+  x.fillStyle='#0d3f4a';x.fillRect(0,0,1080,1350);
+  tx(MES[+ym.slice(5)-1]+de,540,165,100,'#fff');
+  tx(v===dm?'¡Postal completa!':`${POSTALES[+ym.slice(5)-1].n}, pieza a pieza`,540,240,46,'#ffd9a0',FB);
+  x.fillStyle='#fff';x.fillRect(48,300,984,664);
+  x.drawImage(await aImagen(postal(p.log,ym,''),960,640),60,312,960,640);
+  [[`${v}/${dm}`,'días completos'],[e.racha,'días seguidos'],[e.total,'cepillados']].forEach(([n,t],i)=>{const cx=200+i*340;tx(String(n),cx,1105,100,'#ffd9a0',FT,'center',310);tx(t,cx,1160,36,'#fff',FB,'center',310)});
+ }else{
+  x.fillStyle='#0f9fb3';x.fillRect(0,0,1080,1350);
+  tx('¡Dientes brillantes!',540,150,96,'#fff');
+  x.fillStyle='#ffe9ed';x.beginPath();x.arc(290,430,210,0,7);x.fill();
+  x.drawImage(await aImagen(pet(p.mascota),370,370),105,245,370,370);
+  tx(String(e.racha),770,470,270,'#fff',FT,'center',460);tx(e.racha===1?'día seguido':'días seguidos',770,555,54,'#fff',FB,'center',460);
+  if(de)tx(p.nombre,290,715,58,'#fff',FT,'center',460);
+  x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(60,760,960,420,48):x.rect(60,760,960,420);x.fill();
+  const g=medallas(p.log).filter(m=>m.ok).slice(-4);
+  tx(g.length?`${plural(medallas(p.log).filter(m=>m.ok).length,'medalla')} · ${plural(e.total,'cepillado')}`:'¡Voy por mi primera medalla!',540,840,48,'#0a7584',FB,'center',880);
+  for(let i=0;i<g.length;i++){const cx=540+(i-(g.length-1)/2)*225;x.drawImage(await aImagen(medSvg(g[i]),180,180),cx-90,875,180,180);tx(g[i].n,cx,1110,30,'#0e2b33',FB,'center',212)}
+ }
+ tx('Hora de cepillarse',540,1262,46,'#fff');if(/^https?:/.test(location.protocol))tx(location.host,540,1310,32,'#fff',FB);
+ return new Promise((ok,mal)=>cv.toBlob(b=>b?ok(b):mal(new Error('imagen')),'image/png'));
+}
+async function prepararLogro(){
+ const l=logro;$('lShare').disabled=true;$('lMsg').textContent='Preparando la imagen…';
+ try{
+  const b=await dibujarLogro(yo(),l.ym,$('lNombre').checked);if(l!==logro)return;
+  if(l.url)URL.revokeObjectURL(l.url);
+  l.url=URL.createObjectURL(b);l.file=new File([b],'cepillado.png',{type:'image/png'});
+  $('lImg').src=l.url;$('lSave').href=l.url;$('lMsg').textContent='';
+  let puede=false;try{puede=!!(navigator.canShare&&navigator.canShare({files:[l.file]}))}catch(e){}
+  $('lShare').hidden=!puede;$('lShare').disabled=false;
+ }catch(e){$('lMsg').textContent='No se pudo crear la imagen en este dispositivo.'}
+}
+function compartirLogro(ym){
+ if(logro&&logro.url)URL.revokeObjectURL(logro.url);
+ logro={ym:ym||dkey(new Date()).slice(0,7)};$('lImg').removeAttribute('src');$('lSave').removeAttribute('href');
+ $('lNombre').checked=estilo(yo())==='a';$('lNombre').parentElement.hidden=!yo().nombre; // el nombre de un niño no sale salvo que se pida
+ openSheet('logro');prepararLogro()}
+$('lNombre').addEventListener('change',prepararLogro);
+$('lShare').addEventListener('click',async()=>{if(!logro||!logro.file)return;
+ try{await navigator.share({files:[logro.file],title:'Hora de cepillarse'})}catch(e){if(e&&e.name!=='AbortError')$('lMsg').textContent='No se pudo compartir. Prueba con «Guardar imagen».'}});
 
 /* ================= boca ================= */
 const ARCH={u:{cy:150,a0:180,a1:360},l:{cy:190,a0:180,a1:0}},RX=92,RY=100;
@@ -449,10 +694,15 @@ function buildMouth(){
    s+=`<rect class="tooth" data-a="${k}" data-s="${x>150?'r':'l'}" data-m="${q>=3.5?1:0}" x="${(-w/2).toFixed(1)}" y="${(-dp/2).toFixed(1)}" width="${w.toFixed(1)}" height="${dp.toFixed(1)}" rx="${(3+q*.4).toFixed(1)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(g+90).toFixed(1)})"/>`}}
  s+=`<path id="band" d="" fill="none" stroke="var(--gum)" stroke-width="8" stroke-linecap="round" stroke-dasharray="20 16"/>`;
  s+=`<text x="150" y="18" text-anchor="middle" font-size="15" font-weight="800" fill="var(--muted)" font-family="Nunito,sans-serif">ARRIBA</text><text x="150" y="336" text-anchor="middle" font-size="15" font-weight="800" fill="var(--muted)" font-family="Nunito,sans-serif">ABAJO</text>`;
+ for(const[x,y,q]of[[246,62,0],[54,62,1],[54,282,2],[246,282,3]])s+=`<path class="brillo" data-q="${q}" d="M${x} ${y-15}Q${x} ${y} ${x+15} ${y}Q${x} ${y} ${x} ${y+15}Q${x} ${y} ${x-15} ${y}Q${x} ${y} ${x} ${y-15}Z"/>`;
  $('mouth').innerHTML=s;
 }
-function showZone(z){
- document.querySelectorAll('.tooth').forEach(t=>{const d=t.dataset;
+const CUARTO={ur:0,ul:1,ll:2,lr:3}; // orden en que se cepillan los cuartos de la boca
+function showZone(z,i){
+ const hechos=Math.floor(i/2);
+ document.querySelectorAll('.brillo').forEach(b=>b.classList.toggle('ve',+b.dataset.q<hechos));
+ document.querySelectorAll('.tooth').forEach(t=>{const d=t.dataset,ok=CUARTO[d.a+d.s]<hechos;
+  t.classList.toggle('limpio',ok);t.classList.toggle('sucio',!ok);
   t.classList.toggle('on',z.chew?d.m==='1':(!z.tongue&&d.a===z.arch&&d.s===z.side))});
  $('tongue').classList.toggle('on',!!z.tongue);
  const band=$('band');
@@ -465,13 +715,13 @@ function showZone(z){
 let ac=null,wl=null;
 function tone(f,d,t0=0){if(!S.beep||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+t0;o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
 function say(txt){if(!S.voice)return;try{const sy=window.speechSynthesis;sy.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';const v=sy.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=1.05;sy.speak(u)}catch(e){}}
-async function wake(on){try{if(on&&navigator.wakeLock&&!wl)wl=await navigator.wakeLock.request('screen');else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
+async function wake(on){try{if(on&&navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl)await wl.release()}catch(e){}}
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 /* ================= flujo del cepillado =================
    fases: pre (pasta, sin tiempo) → cuenta atrás → brush (con tiempo) → post0 → post1 → final */
 let T=null;
-function show(id){for(const s of['home','brush','done'])$(s).hidden=s!==id;document.body.dataset.screen=id;window.scrollTo(0,0)}
+function show(id){for(const s of['home','brush','done','logros'])$(s).hidden=s!==id;document.body.dataset.screen=id;window.scrollTo(0,0)}
 window.cepilladoShow=show;
 function setFigure(kind){
  const m=kind==='mouth';$('mouth').toggleAttribute('hidden',!m);$('sides').hidden=!m;$('illu').toggleAttribute('hidden',m);
@@ -489,25 +739,28 @@ function stepView(st){
 }
 function start(){
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
- const total=S.dur*1000;let c=0;const ends=Z.map(z=>(c+=z.w)*total/WSUM);
- T={phase:'pre',total,ends,acc:0,t0:0,paused:true,cur:-1,iv:null,ci:null};
- $('bPet').innerHTML=pet(S.pet);$('pause').textContent='Pausa';
+ const p=yo(),total=p.dur*1000;let c=0;const ends=Z.map(z=>(c+=z.w)*total/WSUM);
+ T={phase:'pre',p,dur:p.dur,total,ends,acc:0,t0:0,paused:true,cur:-1,iv:null,ci:null};
+ $('bPet').innerHTML=pet(p.mascota);$('pause').textContent='Pausa';
  $('segs').innerHTML=Z.map(z=>`<div class="seg" style="flex:${z.w}"><i></i></div>`).join('');
- stepView(PRE);show('brush');wake(true);say(PRE.say);
+ stepView(PRE);const noche=new Date().getHours()>=15; // el hilo se recuerda una vez al día, antes de cepillarse
+ if(estilo(p)==='n')setCallout({t:'Con un adulto',x:'Hasta los 7 años, un adulto debe supervisar el cepillado.'+(noche?' Pídele que te ayude antes con el hilo dental.':'')},pet(p.mascota));
+ else if(noche)setCallout({t:'Primero, el hilo',x:'Una vez al día, limpia entre los dientes con hilo o cepillo interdental antes de cepillarte.'},HILO);
+ show('brush');wake(true);say(PRE.say);
 }
 function beginTimer(){
  T.phase='count';$('next').hidden=true;
  setFigure('mouth');setZone(0,true);
  $('secsBox').hidden=false;$('segs').hidden=false;$('total').hidden=false;
- $('zSecs').textContent=Math.ceil(T.ends[0]/1000);$('total').textContent=`Quedan ${fmt(S.dur)}`;
+ $('zSecs').textContent=Math.ceil(T.ends[0]/1000);$('total').textContent=`Quedan ${fmt(T.dur)}`;
  let n=3;const cd=$('cd');cd.hidden=false;cd.textContent=n;tone(660,.15);
  T.ci=setInterval(()=>{n--;if(n>0){cd.textContent=n;tone(660,.15)}else{clearInterval(T.ci);cd.hidden=true;tone(990,.25);
-  const z=Z[0];say(`${z.s}. ${z.t}`);T.phase='brush';T.paused=false;T.t0=performance.now();$('pause').hidden=false;T.iv=setInterval(tick,100)}},850);
+  const z=Z[0];say(`${z.s}. ${z.t}`);T.phase='brush';T.paused=false;T.t0=performance.now();$('pause').hidden=false;T.iv=setInterval(tick,100);if(document.hidden)pauseBrush()}},850);
 }
 function setZone(i,silent){
  if(T.cur===i)return;T.cur=i;const z=Z[i];
- $('bStep').textContent=`Zona ${i+1} de ${Z.length}`;$('zSub').textContent=z.s;$('zTitle').textContent=z.t;$('zHint').textContent=z.h;$('zHint').hidden=false;
- showZone(z);setCallout(null);
+ $('bStep').textContent=`Zona ${i+1} de ${Z.length}`;$('zSub').textContent=z.s;$('zTitle').textContent=z.t;$('zHint').textContent=estilo(T.p)==='a'&&z.ha||z.h;$('zHint').hidden=false;
+ showZone(z,i);setCallout(null);
  if(!silent){tone(880,.12);tone(1175,.18,.13);buzz(120);say(`${z.s}. ${z.t}.`+(z.face==='i'?' Delante, cepillo en vertical.':''))}
 }
 function tick(){
@@ -522,26 +775,36 @@ function tick(){
 /* el tiempo de cepillado ha terminado: se gana la estrella y pasamos a los pasos finales */
 function brushed(){
  clearInterval(T.iv);T.iv=null;
- const now=new Date();
- S.pend.push({f:dkey(now),t:now.getHours()<15?'m':'n',p:S.pet,d:S.dur,c:S.me&&S.me.correo});save();
- T.saved=flush();
+ const now=new Date(),k=dkey(now),t=now.getHours()<15?'m':'n',log=T.p.log;
+ T.dia=k;T.antes=velo(log[k]);T.med=medallas(log).filter(m=>m.ok).map(m=>m.n);
+ (log[k]=log[k]||{})[t]=1;guardar();
  tone(784,.15);tone(988,.15,.15);tone(1319,.35,.3);buzz([80,60,160]);
  T.phase='post0';stepView(POST[0]);say(POST[0].say);
 }
 function finish(){
  clearInterval(T&&T.iv);clearInterval(T&&T.ci);wake(false);
  try{speechSynthesis.cancel()}catch(e){}
- const ok=T&&T.saved;T=null;
- const msg=CHEER[Math.floor(Math.random()*CHEER.length)];say(msg+' Y no olvides enjuagar el lavabo.');
- renderHome();const n=renderWeek();
- $('dPet').innerHTML=pet(S.pet);$('dTitle').textContent=msg;
- $('dText').textContent=`${fmt(S.dur)} de cepillado completo, zona por zona.`;
+ const{p,dia,antes,med,dur}=T,a=estilo(p)==='a';T=null;
+ renderHome();const n=renderWeek(),ym=dia.slice(0,7),nuevas=medallas(p.log).filter(m=>m.ok&&!med.includes(m.n)),v=velo(p.log[dia]);
+ let msg=CHEER[Math.floor(Math.random()*CHEER.length)],txt=`${/min/.test(fmt(dur))?fmt(dur):fmt(dur)+' min'} de cepillado completo, zona por zona.`;
+ if(a){
+  if(antes!==v)[msg,txt]=stats(p.log).meses[ym]===diasMes(ym)?['¡Postal completa!',`Has descubierto ${POSTALES[+ym.slice(5)-1].n.toLowerCase()} en ${MES[+ym.slice(5)-1].toLowerCase()}.`]:v?['Media pieza más','Vuelve a cepillarte hoy para descubrirla del todo.']:['¡Pieza descubierta!','Mañana y noche, hecho.'];
+  $('dPet').innerHTML='';$('dPremio').innerHTML=postal(p.log,ym,dia,antes);
+ }else{
+  if(nuevas.length)msg=nuevas.length>1?'¡Medallas nuevas!':'¡Medalla nueva!';
+  $('dPet').innerHTML=pet(p.mascota);$('dPremio').innerHTML=nuevas.length?`<div class="medallas">${nuevas.map(m=>medHtml(m,true)).join('')}</div>`:''}
+ say(msg+' Y no olvides enjuagar el lavabo.');
+ $('dTitle').textContent=msg;$('dText').textContent=txt;
  $('dStars').textContent=`Llevas ${n} de 14 cepillados esta semana`;
- $('dSave').textContent='Guardando tu progreso…';show('done');
- Promise.resolve(ok).then(r=>{$('dSave').textContent=r?'¡Tu progreso de hoy quedó guardado en este dispositivo!':'No se pudo guardar en este dispositivo (¿navegación privada o almacenamiento lleno?). Se volverá a intentar.';renderWeek();
-  $('dStars').textContent=`Llevas ${renderWeek()} de 14 cepillados esta semana`});
+ $('dSave').textContent=SUCIO?'No se pudo guardar en este dispositivo (¿navegación privada o almacenamiento lleno?). Se volverá a intentar.':'';
+ show('done');
+ const tapa=$('dPremio').querySelector('.tapa'); // la pieza de hoy se descubre delante de ti
+ if(tapa){tapa.getBoundingClientRect();requestAnimationFrame(()=>{tapa.style.opacity=v})}
 }
-function quit(){clearInterval(T&&T.iv);clearInterval(T&&T.ci);wake(false);try{speechSynthesis.cancel()}catch(e){}T=null;renderHome();show('home')}
+$('dShare').addEventListener('click',()=>compartirLogro());
+function quit(){clearInterval(T&&T.iv);clearInterval(T&&T.ci);wake(false);try{speechSynthesis.cancel()}catch(e){}$('cd').hidden=true;T=null;renderHome();show('home')}
+function pauseBrush(){if(!T||T.phase!=='brush'||T.paused)return;
+ T.acc+=performance.now()-T.t0;T.paused=true;$('pause').textContent='Seguir';try{speechSynthesis.cancel()}catch(e){}}
 $('start').addEventListener('click',start);
 $('next').addEventListener('click',()=>{if(!T)return;
  if(T.phase==='pre')beginTimer();
@@ -549,10 +812,11 @@ $('next').addEventListener('click',()=>{if(!T)return;
  else if(T.phase==='post1')finish()});
 $('pause').addEventListener('click',()=>{if(!T||T.phase!=='brush')return;
  if(T.paused){T.paused=false;T.t0=performance.now();$('pause').textContent='Pausa';wake(true)}
- else{T.acc+=performance.now()-T.t0;T.paused=true;$('pause').textContent='Seguir';try{speechSynthesis.cancel()}catch(e){}}});
+ else pauseBrush()});
 $('stop').addEventListener('click',()=>{if(!T)return;(T.phase==='post0'||T.phase==='post1')?finish():quit()});
 $('again').addEventListener('click',()=>{renderHome();show('home')});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T)wake(true)});
+/* al salir de la app o bloquear el móvil, el tiempo se detiene; se reanuda con «Seguir» */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseBrush();else if(T)wake(true)});
 try{speechSynthesis.getVoices()}catch(e){}
 
 /* ================= compartir e instalar ================= */
@@ -565,12 +829,13 @@ $('shUrl').value=APPURL||'Enlace no disponible';
 $('shWa').href='https:\/\/wa.me/?text='+encodeURIComponent(SHTXT+' '+APPURL);
 $('shMail').href='mailto:?subject='+encodeURIComponent('Hora de cepillarse')+'&body='+encodeURIComponent(SHTXT+'\n'+APPURL);
 function openSheet(which){
- $('shShare').hidden=which!=='share';$('shInstall').hidden=which!=='install';$('shProfile').hidden=which!=='profile';
+ for(const[k,id]of Object.entries({share:'shShare',install:'shInstall',profile:'shProfile',set:'shSet',info:'shInfo',logro:'shLogro',borrar:'shBorrar'}))$(id).hidden=k!==which;
+ delete $('pDel').dataset.ok;
  $('stepsIos').hidden=isAnd;$('stepsAnd').hidden=isIos;$('shPrompt').hidden=!installEv;
  $('shNative').hidden=!navigator.share;$('shCopy').textContent='Copiar enlace';
  $('sheet').hidden=false;$('shClose').focus();
 }
-const closeSheet=()=>{$('sheet').hidden=true};
+const closeSheet=()=>{if(BORRADA)return location.reload();$('sheet').hidden=true};
 $('shToShare').addEventListener('click',()=>openSheet('share'));
 $('btnInstall').addEventListener('click',()=>openSheet('install'));
 $('btnShare').addEventListener('click',async()=>{
@@ -587,15 +852,41 @@ $('shCopy').addEventListener('click',async()=>{
  if(!ok){try{const i=$('shUrl');i.focus();i.select();ok=document.execCommand('copy')}catch(e){}}
  $('shCopy').textContent=ok?'¡Copiado!':'Mantén pulsado el enlace para copiarlo'});
 
+/* ================= eliminar la app: borra todo lo que guardó en este dispositivo ================= */
+let BORRADA=false;
+$('btnBorrar').addEventListener('click',()=>{
+ const n=D.lista.length,c=D.lista.reduce((a,p)=>a+Object.values(p.log).reduce((x,d)=>x+(d.m?1:0)+(d.n?1:0),0),0);
+ $('bQue').textContent=`${n} ${n===1?'perfil':'perfiles'} y ${c} ${c===1?'cepillado':'cepillados'}`;
+ $('bMal').textContent='';openSheet('borrar');$('bNo').focus()});
+$('bNo').addEventListener('click',()=>openSheet('set'));
+$('bOtra').addEventListener('click',()=>location.reload());
+$('bSi').addEventListener('click',async()=>{
+ $('bSi').disabled=true;
+ try{
+  for(const k of Object.keys(localStorage))if(k.startsWith('cepillado-'))localStorage.removeItem(k);
+  SUCIO=false;BORRADA=true;
+  if('serviceWorker' in navigator){const w=await navigator.serviceWorker.getRegistration();if(w)await w.unregister()}
+  if(window.caches)for(const k of await caches.keys())if(k.startsWith('cepillado-'))await caches.delete(k);
+  $('bAntes').hidden=true;$('bDespues').hidden=false;$('bListo').focus();
+ }catch(e){$('bSi').disabled=false;$('bMal').textContent='No se pudo borrar todo. Inténtalo otra vez o borra los datos del sitio en los ajustes del navegador.'}});
+
 /* ================= arranque ================= */
 try{buildMouth()}catch(e){__diag('buildMouth: '+e.message)}
+cargar();
 try{renderHome()}catch(e){__diag('renderHome: '+e.message)}
-boot();
-$('opinar').addEventListener('click',()=>document.dispatchEvent(new Event('lienzo-opinar')));
-setInterval(()=>{if(myPend().length&&!T)flush()},60000);
+if(!yo().tipo)openProfile();
+/* si la app está abierta en otra pestaña, se toman sus cambios */
+window.addEventListener('storage',e=>{if(e.key===KP&&!e.newValue)return location.reload(); // se eliminó en otra pestaña
+ if(e.key===KP&&e.newValue&&!T){cargar();renderHome()}});
+/* al volver otro día, la semana y la postal se ponen al día */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!T&&document.body.dataset.screen==='home')renderHome()});
+$('opinar').addEventListener('click',()=>{document.body.dataset.opinando='';document.dispatchEvent(new Event('lienzo-opinar'))});
+setInterval(()=>{if(SUCIO&&!T&&guardar())renderWeek()},60000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
-<!-- Promoción de Lienzo Web y opiniones: solo en el inicio, nunca durante el cepillado ni con un panel abierto -->
-<script src="https://tuwebapp.es/widget/v1.js" data-position="top-left" data-when='body[data-screen="home"]:has(#sheet[hidden])' data-feedback="manual" defer></script>
+<!-- Promoción de Lienzo Web y opiniones: solo en el inicio, nunca durante el cepillado ni con un panel abierto.
+     En el estilo de niños no hay promoción ni café; solo se abre «Opinar» si se pulsa su botón. -->
+<script src="https://tuwebapp.es/widget/v1.js" data-position="top-left" data-when='body[data-screen="home"]:is([data-estilo="a"],[data-opinando]):has(#sheet[hidden])' data-feedback="manual" defer></script>
 </body>
 </html>
